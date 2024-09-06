@@ -1,3 +1,18 @@
+# Instruction Table
+Yes I know its hard to read
+
+## Notes
+* **Register Notation:** the "Argument 1" to "Argument 4" columns indicate the general-purpose registers (G1-G4) that
+  hold the instruction's operands.
+* **Bitwise Results(R3)**: TODO but like they go in R3. They still go in R4 rn
+* **Result (R4):** The `R4` register holds the primary result of the instruction, if applicable. For example, the `ADD`
+  instruction stores the sum in `R4`.
+* **Memory Access:** Instructions like `LOAD` and `STORE` allow interaction with memory.
+* **System Calls:** The `SYSCALL` instruction allows the program to interact with the operating system through system
+  calls.
+* **Jump Instructions:** `JMP`, `JZ`, and `JNZ` provide flow control within your program.
+
+
 | Instruction Index | Instruction Name | Description                                                                                                             | Argument 1                 | Argument 2             | Argument 3    | Argument 4    | Result (R4) \| Bitwise results(R3) |
 |-------------------|------------------|-------------------------------------------------------------------------------------------------------------------------|----------------------------|------------------------|---------------|---------------|------------------------------------|
 | 1                 | `MOV`            | Moves a value from one register to another.                                                                             | `Source Register`          | `Destination Register` |               |               |                                    |
@@ -23,14 +38,3 @@
 | 21                | `LIT`            | Loads a literal value into a specified register.                                                                        | `Destination Register`     | `Literal Value`        |               |               |                                    |
 | 22                | `EQ`             | Checks if both registers are the same. If they are R4 is set to 0 else to 1                                             | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Result of Comparison`            |            
 
-**Extra info!!!!!**
-
-* **Register Notation:** the "Argument 1" to "Argument 4" columns indicate the general-purpose registers (G1-G4) that
-  hold the instruction's operands.
-* **Bitwise Results(R3)**: TODO but like they go in R3
-* **Result (R4):** The `R4` register holds the primary result of the instruction, if applicable. For example, the `ADD`
-  instruction stores the sum in `R4`.
-* **Memory Access:** Instructions like `LOAD` and `STORE` allow interaction with memory.
-* **System Calls:** The `SYSCALL` instruction allows the program to interact with the operating system through system
-  calls.
-* **Jump Instructions:** `JMP`, `JZ`, and `JNZ` provide flow control within your program.
