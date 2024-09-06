@@ -27,10 +27,11 @@ MVM is a simple, educational virtual machine written in Kotlin.  It was created 
 
 ### Wiki Sections:
 
-* **[Getting Started](getting_started_page):** A guide for setting up and running the MVM.
+* **[Getting Started](getting_started_page):** A guide for setting up and running the MVM.(TODO. never/one day)
 * **[Explaining The Architecture](explaining_the_architecture_page):** A explanation to how the VM works under the hood
 * **[Bytecode Format](bytecode_format_page):**  A description of the bytecode format used by the VM. 
-* **[System Calls](system_calls_page):**  A list and explanation of the system calls supported by the VM.
+* **[System Calls](system_calls_page):** A list and explanation of the system calls supported by the VM.
+* **[Instruction](instructions_page):**A list of all the instructions supported by the VM**
 * **[Error Handling](error_handling_page):**  Information on how MVM handles errors and exceptions.
 
 ### Contributing
