@@ -1,7 +1,7 @@
 ### MVM Documentation
 
 **Getting Started**
-* [Home](Home.md) 
+* [Home](Home) 
 * [Getting Started](Getting-Started.md)
 
 **Assembly Language**
