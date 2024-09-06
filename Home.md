@@ -22,16 +22,16 @@ MVM is a simple, educational virtual machine written in Kotlin.  It was created 
 
 ### Using MVM
 
-1. **Writing Assembly Code:**  Programs are written in the MVM assembly language.
+1. **Writing Byte Code:**  Programs are written in the MVM assembly language.
 3. **Bytecode Execution:** The MVM loads and executes the bytecode, interacting with the memory, registers, and system calls.
 
 ### Wiki Sections:
 
-* **[Getting Started](link_to_getting_started_page):** A guide for setting up and running the MVM.
-* **[Assembly Language Reference](link_to_assembly_language_reference):** A complete reference for the MVM assembly language, including instructions, syntax, and examples.
-* **[Bytecode Format](link_to_bytecode_format_page):**  A description of the bytecode format used by the VM. 
-* **[System Calls](link_to_system_calls_page):**  A list and explanation of the system calls supported by the VM.
-* **[Error Handling](link_to_error_handling_page):**  Information on how MVM handles errors and exceptions.
+* **[Getting Started](getting_started_page):** A guide for setting up and running the MVM.
+* **[Explaining The Architecture](explaining_the_architecture_page):** A explanation to how the VM works under the hood
+* **[Bytecode Format](bytecode_format_page):**  A description of the bytecode format used by the VM. 
+* **[System Calls](system_calls_page):**  A list and explanation of the system calls supported by the VM.
+* **[Error Handling](error_handling_page):**  Information on how MVM handles errors and exceptions.
 
 ### Contributing
 
