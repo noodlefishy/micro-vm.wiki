@@ -2,27 +2,26 @@
 
 **Getting Started**
 * [Home](Home) 
-* [Getting Started](Getting-Started.md)
+* [Getting Started](Getting-Started)
 
 **Assembly Language**
-* [Assembly Language Reference](Assembly-Language-Reference.md)
-* [Instruction Set](Instruction-Set.md)
-* [Register Types](Register-Types.md)
-* [Memory Model](Memory-Model.md)
-* [System Calls](System-Calls.md)
-* [Examples](Examples.md)
+* [Assembly Language Reference](Assembly-Language-Reference)
+* [Instruction Set](Instruction-Set)
+* [Register Types](Register-Types)
+* [Memory Model](Memory-Model)
+* [System Calls](System-Calls)
+* [Examples](Examples)
 
 **VM Architecture**
-* [Architecture Overview](Architecture-Overview.md) 
-* [System Call Implementation](System-Call-Implementation.md)
-* [Memory Management](Memory-Management.md)
-* [Performance Optimization](Performance-Optimization.md)
-* [Future Enhancements](Future-Enhancements.md)
+* [Architecture Overview](Architecture-Overview) 
+* [System Call Implementation](System-Call-Implementation)
+* [Memory Management](Memory-Management)
+* [Performance Optimization](Performance-Optimization)
+* [Future Enhancements](Future-Enhancements)
 
 **Contributing**
-* [Contributing](Contributing.md)
+* [Contributing](Contributing)
 * [License](LICENSE)
 
 **Support**
 * [GitHub Repository](https://github.com/ChippyPlus/VM-In-kotlin) 
-* [Contact](your_contact_info)
