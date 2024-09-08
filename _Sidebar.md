@@ -12,7 +12,7 @@
 * [System Calls](System-Calls)
 * [Examples](Examples)
 
-**General Tabulated information
+**General Tabulated information**
 * [Syscall Table](System-Call-Table)
 * [Instruction Set Table](Instruction-Table)
 * [Error Table](Error-Table)
