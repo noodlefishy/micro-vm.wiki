@@ -1,19 +1,6 @@
 # System Calls Table
 
 **WARNING** Most of these are **NOT IMPLEMENTED**     
-**Extra Info!!!!!**
-
-* **Result Storage:** The table now includes columns for `Success/Failure (R1)` and `Result (R2)`.
-* **Success/Failure:** The success/failure status will be stored in `R1`, typically with `0` indicating success and `1`
-  indicating failure.
-* **Result:** The actual result of the syscall will be stored in `R2`. The meaning of the result varies depending on the
-  syscall (e.g., file descriptor, number of bytes read, process ID).
-
-**Example:**
-
-* A `read` syscall might have `R1` set to `0` (success) and `R2` containing the number of bytes read from the file.
-* A `mkdir` syscall might have `R1` set to `0` (success) and `R2` would not contain a meaningful value (it could be
-  unused). 
 
 | System Call Number (S1) | Argument 1 (S2)          | Argument 2 (S3)      | Argument 3 (S4) | Name of Call   | Description                                                                                           | Result (R2)                           |
 |-------------------------|--------------------------|----------------------|-----------------|----------------|-------------------------------------------------------------------------------------------------------|---------------------------------------|
