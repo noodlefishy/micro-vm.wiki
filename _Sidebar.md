@@ -13,7 +13,7 @@
 * [Examples](Examples)
 
 **General Tabulated information**
-* [Syscall Table](System-Call-Table)
+* [Syscall Table](System-Calls-Table)
 * [Instruction Set Table](Instruction-Table)
 * [Error Table](Error-Table)
 * [ASCII Table](ASCII-Table)
