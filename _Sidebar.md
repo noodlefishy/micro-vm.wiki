@@ -22,6 +22,7 @@
 * [Architecture Overview](Architecture-Overview) 
 * [System Call Implementation](System-Call-Implementation)
 * [Memory Management](Memory-Management)
+* [Main Event Loop](Main-event-loop)
 * [Performance Optimization](Performance-Optimization)
 * [Future Enhancements](Future-Enhancements)
 
