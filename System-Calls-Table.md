@@ -1,6 +1,6 @@
 # System Calls Table
 
-**WARNING** Most of these are **NOT IMPLEMENTED** 
+**WARNING** Most of these are **NOT IMPLEMENTED**     
 **Extra Info!!!!!**
 
 * **Result Storage:** The table now includes columns for `Success/Failure (R1)` and `Result (R2)`.
