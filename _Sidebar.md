@@ -12,6 +12,12 @@
 * [System Calls](System-Calls)
 * [Examples](Examples)
 
+**General Tabulated information
+* [Syscall Table](System-Call-Table)
+* [Instruction Set Table](Instruction-Table)
+* [Error Table](Error-Table)
+* [ASCII Table](ASCII-Table)
+
 **VM Architecture**
 * [Architecture Overview](Architecture-Overview) 
 * [System Call Implementation](System-Call-Implementation)
