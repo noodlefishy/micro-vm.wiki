@@ -53,29 +53,16 @@ Heres a file with just the syscalls -> [Syscalls table](System-Calls-Table)
 
 System calls might encounter errors (e.g., file not found, permission denied, network errors). The behavior of system calls in error cases will depend on your specific implementation.  Here are some common approaches:
 
-* **Return Value:**  Many system calls return a negative value to indicate an error. The `errno` variable (if implemented in your VM) can provide more specific error information.
 * **Exceptions:** You can throw a `SystemCallException` (or a more specific exception type) to indicate a system call error.
 
 ### Example
-
-```assembly
-// Open a file named "myfile.txt" for reading
-LIT S1 3        // System call number for 'open'
-LIT S2 500      // Address of the string "myfile.txt" in memory
-LIT S3 0         // Flags (read-only)
-LIT S4 0         // Mode (not used for opening)
-SYSCALL          // Execute the system call
-MOV R2 G1       // Store the file descriptor in G1 (assuming the call was successful) 
-
-// ... (Use the file descriptor in G1 to read from the file) ...
-```
+TODO. Will add when more syscalls are developed
 
 ###  Additional Notes:
 
 * **Operating System Dependencies:**  The implementation of system calls might depend on the underlying operating system where your VM is running.
-* **Security:**  Carefully consider security implications when implementing system calls, especially those related to file system access and process management.
+* **Security:**  Carefully consider security implications when using system calls, especially those related to file system access and process management.
 
-This "System Calls" document provides a comprehensive overview of how guest programs in MVM can interact with external resources and the VM environment through system calls. 
 
 
 
