@@ -28,7 +28,6 @@
 
 **Contributing**
 * [Contributing](Contributing)
-* [License](LICENSE)
 
 **Support**
 * [GitHub Repository](https://github.com/ChippyPlus/VM-In-kotlin) 
