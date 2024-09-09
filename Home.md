@@ -30,7 +30,7 @@ Look at the sidebar!!!!
 
 ### Contributing
 
-Contributions to the MVM project are welcome!  Feel free to submit issues or pull requests on GitHub. 
+Contributions to the MVM project **NOT** are welcome! This is a personal project. But you may submit issues
 
 
 
