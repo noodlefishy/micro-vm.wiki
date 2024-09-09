@@ -40,18 +40,13 @@ ADD G1 G2
 // System call to write "Hello" to the standard output.
 
 LIT S1 25  // Loads 25(write to the screen syscall) into S1
-LIT S2 1   // The address to start reading all the characters
-LIT S3 5   // The length of the total string
-LIT G1 72  //  Ascii symbol for 'H'
-LIT G2 101 // Ascii symbol for 'e'
-LIT G3 108 // Ascii symbol for 'l'
-LIT G4 111 // Ascii symbol for 'o'
-STORE G1 1 // Store the value in 'G1' into the address in memory '1'
-STORE G2 2 // Store the value in 'G2' into the address in memory '2'
-STORE G3 3 // Store the value in 'G3' into the address in memory '3'
-STORE G3 4 // Store the value in 'G3' into the address in memory '4'
-STORE G4 5 // Store the value in 'G4' into the address in memory '5'
+STR G1 "Hello, World!" // Stores the string into memory. And the starting address into G1
+MOV S2 G1 // Moves the starting address from G1 into S2
 SYSCALL
+
+// output
+// Hello, World!
+// There is no newline character
 ```
 
 ### Return Registers
