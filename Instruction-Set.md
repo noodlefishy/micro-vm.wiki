@@ -89,9 +89,11 @@ To make it easier to understand and navigate, group the instructions into catego
 
 **I/O Instructions:**
 
-| Instruction | Description                                             | Arguments |
-|-------------|---------------------------------------------------------|-----------|
-| `PRINTS`    | Print the value at the top of the stack to the console. | `N/A`     | 
+| Instruction | Description                                             | Arguments                |
+|-------------|---------------------------------------------------------|--------------------------|
+| `PRINTS`    | Print the value at the top of the stack to the console. | `N/A`                    |  
+| `PRINTR`    | Print the value in a specified register                 | `specified register`     | 
+
 
 **Argument Types:**
 
