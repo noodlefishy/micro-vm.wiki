@@ -26,8 +26,5 @@
 * [Performance Optimization](Performance-Optimization)
 * [Future Enhancements](Future-Enhancements)
 
-**Contributing**
-* [Contributing](Contributing)
-
 **Support**
 * [GitHub Repository](https://github.com/ChippyPlus/VM-In-kotlin) 
