@@ -103,7 +103,7 @@ To make it easier to understand and navigate, group the instructions into catego
     * `R1`-`R4`: Return registers (used for storing results of operations and system calls).
 * **Memory Addresses:** Memory addresses are represented as decimal integers.
 * **Literal Values:** Literal values are also represented as decimal integers.
-
+* **Stings:** These are ASCII strings that can be loaded into memory. They are represented in double quotes like this `"Hello, World!!!"`
 **Additional Notes:**
 
 * **Line Numbering:** Line numbers are implicit and start at 1.
