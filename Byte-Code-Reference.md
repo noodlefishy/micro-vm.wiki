@@ -38,7 +38,7 @@ ADD G1 G2   // Add the values in G1 and G2, store the result in R4
 | Register       | Represented by their textual names (`G1` to `G4`, `S1` to `S4`, `R1` to `R4`). |
 | Literal Value  | Represented as decimal numbers (These are **32** bit integers ).               |
 | Memory Address | Represented as decimal numbers (Also **32** bit integers).                     |
-| Strings        | They are contained in double quotes(")                                         |
+| Strings        | Represented as an array of ASCII(127) characters in double quotes              |
 
 
 ### **Specific Instructions:**
