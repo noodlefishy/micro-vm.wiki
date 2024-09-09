@@ -71,7 +71,7 @@ STORE G1 503
 LIT G1 111
 STORE G1 504
 
-// Null terminator (0). Not implemented
+// Null terminator (0)
 LIT G1 0 
 STORE G1 505
 ```
