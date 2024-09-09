@@ -18,7 +18,7 @@ Registers are small, high-speed memory locations within the VM that hold data va
 
 **Example Usage:**
 
-```
+```assembly 
 // Load a literal value (10) into register G1
 LIT G1 10
 
@@ -36,7 +36,7 @@ ADD G1 G2
 
 **Example Usage:**
 
-```
+```assembly
 // System call to write "Hello" to the standard output.
 
 LIT S1 25  // Loads 25(write to the screen syscall) into S1
