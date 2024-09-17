@@ -28,4 +28,3 @@ One again yes its hard to fully read.
 | 22           | GeneralStackOperationsException    | A general error occurred during stack operations (PUSH, POP, PEEK).                     | Review `PUSH`, `POP`, and `PEEK` instructions for potential errors, such as stack overflows or underflows.                               |
 | 23           | GeneralStringException            | A general error occurred during string operations.                                      | This broad category covers errors specific to string instructions.  Look for issues with string lengths, null terminators, etc.        | 
 
-I've added concise notes to provide additional context and guidance for understanding and troubleshooting these errors. Let me know if you have any other questions. 
