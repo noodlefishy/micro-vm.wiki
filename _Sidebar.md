@@ -5,7 +5,7 @@
 * [Getting Started](Getting-Started)
 
 **Assembly Language**
-* [Byte Code Reference](Byte-code-Reference)
+* [Byte Code overview](Byte-code-Reference)
 * [Instruction Set](Instruction-Set)
 * [Register Types](Register-Types)
 * [Memory Model](Memory-Model)
