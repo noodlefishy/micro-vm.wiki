@@ -1,96 +1,107 @@
 ## Memory Model in MVM
 
-This document describes the memory model used in the Micro Virtual Machine (MVM).
+This document describes the memory model and stack implementation used in the Micro Virtual Machine (MVM).
 
 ### Overview
 
-MVM uses a flat, linear memory model with a fixed size.
+MVM utilizes a flat, linear memory model with a fixed size, along with a stack for function calls and temporary data
+storage.
 
-* **Flat Memory:** All memory locations are directly addressable, and there is no segmentation or paging.
-* **Fixed Size:** The memory has a predetermined size (1024 words), which is set at the time the VM starts.
-
-### Memory Addressing
-
-* **Addresses:** Memory locations are addressed using integers.
-* **Zero-Based Indexing:** Memory addresses start from 0. The first memory location is at address 0, the second at
-  address 1, and so on.
+* **Flat Memory:** All memory locations are directly addressable using integer addresses, with no segmentation or
+  paging.
+* **Fixed Size:** The total memory available to the VM is predetermined (currently 64 words), defined by the
+  `MEMORY_LIMIT` constant.
+* **Zero-Based Indexing:**  Memory addresses start from 0. The first word is at address 0, the second at address 1, and
+  so on.
 
 ### Data Storage
 
-* **Words:** The basic unit of memory is a word, which is currently a 32-bit integer in MVM.
-* **Data Types:** The memory can store various data types, including:
-    * Integers (represented as 32-bit words)
-    * Characters (represented as ASCII codes, using a single word per character)
-    * Strings (represented as sequences of ASCII codes, stored in consecutive memory locations)
+* **Words:** The fundamental unit of memory is a word, represented as a 64-bit signed integer.
+* **Data Types:** MVM's memory can store:
+	- **Integers:**  Stored directly as 64-bit words.
+	- **Characters:** Represented using their ASCII codes, with one word per character. Not ASCII-Extended
+	- **Strings:**  Stored as null-terminated sequences of ASCII characters in consecutive memory locations.
 
-### Memory Access
+### Memory Access Instructions
 
-* **`LOAD` Instruction:** Loads a value from a specified memory address into a register.
-* **`STORE` Instruction:** Stores a value from a register into a specified memory address.
+* **`LOAD`:**  Loads a value from a memory address (specified in Argument 1) into a register (Argument 2).
+* **`STORE`:** Stores the value from a source register (Argument 1) into the memory address held in the destination
+  register (Argument 2).
 
 **Example:**
 
 ```assembly
-// Load the value at memory address 100 into register G1
-LOAD 100 G1 
-
-// Store the value in register G2 into memory address 200
-STORE G2 200
+LIT G1 100		// Load the value 100 into register G1
+STORE G1 20		// Store the value in G1 (100) into memory address 20
+LOAD 20 G2		// Load the value from memory address 20 into register G2
 ```
 
 ### String Storage
 
-- **TODO**. Add null-terminated strings to the VM and make the `len: Int` argument to writeIO to optional instead of
-  mandatory.
+Strings in MVM are represented as null-terminated arrays of characters.
 
-Strings are stored as null-terminated sequences of characters in consecutive memory locations. Each character is
-represented by its ASCII code, stored as a 32-bit integer. The null terminator (a byte with the value 0) indicates the
-end of the string.
+- **Null Termination:**  A byte with the value 0 (null character) marks the end of the string. This allows determining
+  the string's length dynamically.
+- **Consecutive Storage:**  String characters are stored in consecutive memory words, each word holding one ASCII
+  character code.
 
 **Example:**
 
 ```assembly
-// Store the string "hello" in memory starting at address 500
+// Store the string "MVM" in memory, starting at address 50
 
-// 'h' (ASCII code 104)
-LIT G1 104
-STORE G1 500
+LIT G1 77      // ASCII code for 'M'
+STORE G1 50    // Store 'M' at address 50
 
-// 'e' (ASCII code 101)
-LIT G1 101
-STORE G1 501
+LIT G1 86      // ASCII code for 'V'
+STORE G1 51    // Store 'V' at address 51
 
-// 'l' (ASCII code 108)
-LIT G1 108
-STORE G1 502
+LIT G1 77      // ASCII code for 'M'
+STORE G1 52    // Store 'M' at address 52
 
-// 'l'
-STORE G1 503
+LIT G1 0       // Null terminator
+STORE G1 53    // Store null terminator at address 53 
+```
 
-// 'o' (ASCII code 111)
-LIT G1 111
-STORE G1 504
+Or use `STR`. With this method the `STR` command will pick the closest available address to 0. Therefor you cannot
+choose
+your memory location. We just use `STORE` here for demonstration
 
-// Null terminator (0)
-LIT G1 0 
-STORE G1 505
+### The Stack
+
+MVM uses a stack data structure for:   
+
+* **Temporary Storage:** Providing space for intermediate values during complex calculations.
+
+- **Stack Pointer:** The `stackOperations` component in the VM manages the stack.
+- **Push and Pop:** The `PUSH`, `POP` and `PEEK` instructions are used to add values to and remove values from the stack, and view
+  respectively.
+- **Stack Limit:**  The stack has a fixed size (currently 32 words), set by the `STACK_LIMIT` constant.
+
+**Example:**
+
+```assembly
+LIT G1 25		// Load 25 into G1
+PUSH G1			// Push the value of G1 (25) onto the stack
+PEEK G2			// Peek at the stack and load it into G2
+POP G3			// Pop the top value from the stack into G3
 ```
 
 ### Memory Management
 
-* **Static Allocation:** MVM does not use dynamic memory allocation (no `ALLOC` instruction). All memory is
-  pre-allocated when the VM starts.
-* **Fragmentation:** Since memory is not dynamically allocated, there is no issue of memory fragmentation.
+* **Static Allocation:** MVM currently uses static memory allocation. All memory is pre-allocated at VM startup.
+* **No Dynamic Allocation:** There is no facility for dynamic memory allocation (e.g., a `malloc`-like instruction) at
+  this time.
 
 ### Error Handling
 
-* **Invalid Memory Access:** The VM checks for out-of-bounds memory accesses and throws
-  an `InvalidMemoryAddressException` if access occurs outside the allocated memory range.
+* **Invalid Memory Access:**  The VM performs bounds checking to prevent accessing memory outside the allocated range.
+  An `InvalidMemoryAddressException` is thrown if such access occurs.
+* **Stack Overflow:**  If an attempt is made to push onto a full stack, a `StackOverflowException` will be thrown.
+* **Stack Underflow:**  If a `POP` instruction is executed on an empty stack, a `EmptyStackException` will be thrown.
 
-### Key Points:
+### Key Points
 
-* **Simplicity:** The flat, fixed-size memory model makes memory management simple.
-* **Direct Addressing:** All memory locations are directly addressable.
-* **Limited Size:** The fixed memory size might be a limitation for larger programs.
-
-
+* **Simplicity:**  The flat memory model simplifies memory management but can be limiting for larger programs.
+* **Stack Importance:** The stack is crucial for function calls (when implemented) and managing temporary data.
+* **Error Prevention:**  Bounds checking and stack overflow/underflow detection help to ensure program stability.
