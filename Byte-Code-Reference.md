@@ -43,7 +43,7 @@ ADD G1 G2   // Add the values in G1 and G2, store the result in R4
 For each instruction in your VM's instruction set, provide the following details:
 Here's a table with all the instructions you need in the VM → [Instruction Table](Instruction-Table)
 
-### **error Handling:**
+### **Error Handling:**
 
 The VM is designed to handle errors gracefully during runtime. If an error occurs, the VM will:    
 1. **Print Error Message**: Display a descriptive error message indicating the cause of the error.  
