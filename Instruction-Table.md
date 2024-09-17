@@ -1,44 +1,48 @@
 # Instruction Table
 Yes I know its hard to read
 
-## Notes
-* **Register Notation:** the "Argument 1" to "Argument 4" columns indicate the general-purpose registers (G1-G4) that
-  hold the instruction's operands.
-* **Bitwise Results(R3)**: TODO but like they go in R3. They still go in R4 rn
-* **Result (R4):** The `R4` register holds the primary result of the instruction, if applicable. For example, the `ADD`
-  instruction stores the sum in `R4`.
-* **Memory Access:** Instructions like `LOAD` and `STORE` allow interaction with memory.
-* **System Calls:** The `SYSCALL` instruction allows the program to interact with the operating system through system
-  calls.
-* **Jump Instructions:** `JMP`, `JZ`, and `JNZ` provide flow control within your program.
+**Notes**
+
+* **Argument Types:**
+    - "Register" indicates a general-purpose, system, or return register.
+    - "Instruction Address" should be a line number in the assembly code.
+    - "Memory Address" should be a valid decimal memory address.
+    - "String Literal" should be enclosed in double quotes.
+* **Result (R4):**  Most arithmetic and comparison instructions store their result in the `R4` (return value) register.
+* **Bitwise Result (R3):**  Bitwise instructions store their result in the `R3` register.
+* **System Calls:** For a list of available system calls and their arguments, refer to the [System Call Documentation]TODO WILL GET THERE
 
 
-| Instruction Index | Instruction Name | Description                                                                                                             | Argument 1                 | Argument 2             | Argument 3    | Argument 4    | Result (R4) \| Bitwise results(R3) |
-|-------------------|------------------|-------------------------------------------------------------------------------------------------------------------------|----------------------------|------------------------|---------------|---------------|------------------------------------|
-| 1                 | `MOV`            | Moves a value from one register to another.                                                                             | `Source Register`          | `Destination Register` |               |               |                                    |
-| 2                 | `ADD`            | Adds two register values and stores the result                                                                          | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Sum`                              |
-| 3                 | `SUB`            | Subtracts the value in one register from the value in another register and stores the result                            | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Difference`                       |
-| 4                 | `MUL`            | Multiplies the values in two registers and stores the result                                                            | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Product`                          |
-| 5                 | `DIV`            | Divides the value in one register by the value in another register and stores the result                                | `Dividend Register`        | `Divisor Register`     |               |               | `Quotient`                         |
-| 6                 | `MOD`            | Gives the remainder of the division of each register                                                                    | `Operand 1 Register`       | `Operand 1 Register`   |               |               | `Remander`                         |                        
-| 7                 | `JMP`            | Unconditional jump to a specific line.                                                                                  | `Target Instruction Index` |                        |               |               |                                    |
-| 8                 | `JZ`             | Jump to a specific line if the value in a register is zero.                                                             | `Target Instruction Index` | `Test Register`        |               |               |                                    |
-| 9                 | `JNZ`            | Jump to a specific line if the value in a register is not zero.                                                         | `Target Instruction Index` | `Test Register`        |               |               |                                    |
-| 10                | `PUSH`           | Pushes a value from a register onto the stack.                                                                          | `Source Register`          |                        |               |               |                                    |
-| 11                | `POP`            | Pops a value from the stack into a register.                                                                            | `Destination Register`     |                        |               |               |                                    |
-| 12                | `PEEK`           | Peeks at the top value of the stack                                                                                     | `Destination Register`     |                        |               |               |                                    |
-| 13                | `SYSCALL`        | Executes a system call.(For the SYSCALL the arguments are the S1 to S4 registers)                                       | `System Call Number ID`    | `Argument 1 `          | `Argument 2 ` | `Argument 3 ` | `Result of system call`            |
-| 14                | `LOAD`           | Loads a value from a memory address into a register.                                                                    | `Memory Address`           | `Destination Register` |               |               |                                    |
-| 15                | `STORE`          | Stores a value from a register into a memory address.                                                                   | `Source Register`          | `Memory Address`       |               |               |                                    |
-| 16                | `AND`            | Performs a bitwise AND operation between two registers and stores the result .                                          | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Result of AND operation`          |
-| 17                | `OR`             | Performs a bitwise OR operation between two registers and stores the result                                             | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Result of OR operation`           |
-| 18                | `XOR`            | Performs a bitwise XOR operation between two registers and stores the result                                            | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Result of XOR operation`          |
-| 19                | `NOT`            | Performs a bitwise NOT operation on a register and stores the result                                                    | `Operand Register`         |                        |               |               | `Result of NOT operation`          |
-| 20                | `SHL`            | Shifts the bits of a register to the left by a specified amount.                                                        | `Operand Register`         | `Shift Amount`         |               |               | `Result of Left Shift`             |
-| 21                | `SHR`            | Shifts the bits of a register to the right by a specified amount.                                                       | `Operand Register`         | `Shift Amount`         |               |               | `Result of Right Shift`            |
-| 22                | `LIT`            | Loads a literal value into a specified register.                                                                        | `Destination Register`     | `Literal Value`        |               |               |                                    |
-| 23                | `EQ`             | Checks if both registers are the same. If they are R4 is set to 0 else to 1                                             | `Operand 1 Register`       | `Operand 2 Register`   |               |               | `Result of Comparision`            |            
-| 24                | `STRLEN`         | Checks the length of a string based on the starting address in the Address Register and stores the length of the string | `Address Register`         |                        |               |               | `Length of string`                 |
-| 25                | `STR`            | Stores a string into the closest memory address to 0 and stores the starting address in  the target address             | `Target Address`           |                        |               |               |                                    |
-| 26                | `PRINTS`         | Prints the top of the stack                                                                                             |                            |                        |               |               |                                    |
-| 27                | `PRINTR`         | Prints the value of the target register                                                                                 | `Target Address`           |                        |               |               |                                    |
+
+| Instruction Index | Instruction Name | Description | Argument 1 | Argument 2 | Argument 3 | Argument 4 | Result (R4) | Bitwise Result (R3) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `ADD`  | Adds the values in Arg1 and Arg2. | Register  | Register  | -          | -          |  Sum of Arg1 and Arg2 | - |
+| 2 | `SUB`  | Subtracts Arg2 from Arg1.     | Register  | Register  | -          | -          |  Arg1 - Arg2  | - |
+| 3 | `MUL`  | Multiplies Arg1 by Arg2.       | Register  | Register  | -          | -          | Arg1 * Arg2  | - |
+| 4 | `DIV`  | Divides Arg1 by Arg2.         | Register  | Register  | -          | -          | Arg1 / Arg2  | - |
+| 5 | `MOD`  | Computes Arg1 modulo Arg2.      | Register  | Register  | -          | -          | Arg1 % Arg2  | - |
+| 6 | `EQ`   | Checks if Arg1 equals Arg2.    | Register  | Register  | -          | -          | 0 if equal, 1 otherwise  | - | 
+| 7 | `LIT`  | Loads a literal value into a register. | Register  | Literal Value | -          | -          | - | - | 
+| 8 | `MOV`  | Moves the value from Arg1 to Arg2. | Register | Register | -          | -          | - | - |
+| 9 | `JMP`  | Jumps to the specified instruction address. | Instruction Address | -          | -          | -          | - | - |
+| 10 | `JZ`   | Jumps to the address if the value in Arg2 is zero. | Instruction Address | Register | -          | -          | - | - |
+| 11 | `JNZ`  | Jumps to the address if Arg2 is not zero. | Instruction Address | Register | -          | -          | - | - |
+| 12 | `PUSH` | Pushes the value in Arg1 onto the stack. | Register  | -          | -          | -          | - | - |
+| 13 | `POP`  | Pops a value from the stack into Arg1. | Register  | -          | -          | -          | - | - | 
+| 14 | `PEEK` | Copies the top value of the stack into Arg1 (without popping). | Register | -          | -          | -          | - | - |
+| 15 | `LOAD` | Loads a value from memory into Arg2. | Memory Address | Register | -          | -          | - | - |
+| 16 | `STORE` | Stores the value in Arg1 into memory. | Register | Memory Address | -          | -          | - | - |
+| 17 | `AND`  | Performs bitwise AND.         | Register  | Register  | -          | -          | - | Arg1 & Arg2 |
+| 18 | `OR`   | Performs bitwise OR.          | Register  | Register  | -          | -          | - | Arg1 \| Arg2 |
+| 19 | `XOR`  | Performs bitwise XOR.         | Register  | Register  | -          | -          | - | Arg1 ^ Arg2 |
+| 20 | `NOT`  | Performs bitwise NOT.         | Register  | -          | -          | -          | - | ~Arg1 |
+| 21 | `SHL`  | Performs bitwise left shift.  | Register  | Register (Shift Amount) | -          | -          | - | Arg1 << Arg2 |
+| 22 | `SHR`  | Performs bitwise right shift. | Register  | Register (Shift Amount) | -          | -          | - | Arg1 >> Arg2 |
+| 23 | `PRINTS` | Prints the value on top of the stack. | -          | -          | -          | -          | - | - | 
+| 24 | `SYSCALL` | Executes a system call.   | System Register (Call ID) | System Register (Arg1)  | System Register (Arg2) | System Register (Arg3) | Result of Syscall (This is stored IN `R2`!!!!!) | - |
+| 25 | `STR` | Writes string literal to memory. | Register | String Literal | -          | -          | Memory Address of string start | - |
+| 26 | `STRLEN` |  Calculates the length of the string. | Register (String Address) | - | - | - | Length of String | - |
+| 27 | `STRCPY` | Copies a string from one memory location to another. | Register (Source) | Register (Destination) | - | - | - | - |
+| 28 | `STRCMP` | Compares two strings. | Register (String 1) | Register (String 2) | - | - | 0 if equal, 1 otherwise | - | 
+| 29 | `STRCAT` | Concatenates two strings. | Register (String 1) | Register (String 2) | - | - | Memory Address of concatenated string | - | 
+
