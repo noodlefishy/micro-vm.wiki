@@ -10,7 +10,6 @@
 * [Register Types](Register-Types)
 * [Memory Model](Memory-Model)
 * [System Calls](System-Calls)
-* [Examples](Examples)
 
 **General Tabulated information**
 * [Syscall Table](System-Calls-Table)
