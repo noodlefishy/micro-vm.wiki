@@ -17,7 +17,7 @@
 * [Error Table](Error-Table)
 * [ASCII Table](ASCII-Table)
 
-#### WARNING. This section has not been updated in a bit. And wont for a bit
+#### WARNING. This section has not been updated in a bit. And wont for awhile
 **VM Architecture**
 * [Architecture Overview](Architecture-Overview) 
 * [System Call Implementation](System-Call-Implementation)
