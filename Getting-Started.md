@@ -20,15 +20,6 @@ This guide will help you get MVM (Micro Virtual Machine) set up and running, so 
    cd MVM
    ```
 
-### Building the VM
-
-1. **Build with Gradle:**
-   MVM uses Gradle as its build system. To build the VM, run the following command:
-   ```bash
-   ./gradlew build
-   ```
-   This will create a self-contained executable JAR file in the `build/libs/` directory.
-
 ### Running Assembly Code
 
 You can run your MVM assembly code (`.kar` files) using the following methods:
