@@ -1,7 +1,7 @@
 ## Getting Started with MVM
 
-This guide will help you get MVM (Micro Virtual Machine) set up and running, so you can start executing assembly code.
-
+This guide will help you get MVM (Micro Virtual Machine) set up and running, so you can start executing assembly code.   
+This getting started is only for MacOS & Linux.   
 ### Prerequisites
 
 * **Java Development Kit (JDK):** MVM is written in Kotlin, which requires a JDK. Make sure you have JDK 17 or later
@@ -24,7 +24,8 @@ This guide will help you get MVM (Micro Virtual Machine) set up and running, so 
 
 You can run your MVM assembly code (`.kar` files) using the following methods:
 
-**Method 1: Using Gradle (Recommended for Development)**
+**Method 1: Using Gradle (Recommended for Development)**  
+You need to run this command first for the build if you want to use the other methods.   
 
 1. **Execute with Gradle:**
    ```bash
@@ -54,6 +55,13 @@ You can run your MVM assembly code (`.kar` files) using the following methods:
     ```bash
    mvm run <path_to_assembly_file.kar>
    ```
+
+
+## Clean up  
+If you dont plan on building again I recommend deleting gradle from your system.   
+```bash
+rm -rf ~/.gradle
+```
 
 ### Example
 
