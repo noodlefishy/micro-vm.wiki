@@ -29,11 +29,11 @@ You need to run this command first for the build if you want to use the other me
 
 1. **Execute with Gradle:**
    ```bash
-   ./gradlew r --args="run <path_to_assembly_file.kar>"
+   ./gradlew r --args="irun <path_to_assembly_file.kar>"
    ```
    Replace `<path_to_assembly_file.kar>` with the actual path to your assembly file. For example:
    ```bash
-   ./gradlew r --args="run src/main/resources/main.kar" 
+   ./gradlew r --args="irun src/main/resources/main.kar" 
    ```
 
 **Method 2: Using the Executable JAR**
@@ -42,7 +42,7 @@ You need to run this command first for the build if you want to use the other me
    `build/libs/` directory.
 2. **Run with Java:**
    ```bash
-   java -jar build/libs/MVM-1.0-SNAPSHOT.jar run <path_to_assembly_file.kar>
+   java -jar build/libs/MVM-1.0-SNAPSHOT.jar irun <path_to_assembly_file.kar>
    ```
 
 **Method 3: Using an alias**
@@ -53,7 +53,7 @@ You need to run this command first for the build if you want to use the other me
    ```
 2. **Run with the alias**
     ```bash
-   mvm run <path_to_assembly_file.kar>
+   mvm irun <path_to_assembly_file.kar>
    ```
 
 
@@ -76,9 +76,9 @@ PRINTS          // Print what's on the stack
 
 To run this program, you would use one of the following commands:
 
-- **Using Gradle:**  `./gradlew r --args="run myprogram.kar"`
+- **Using Gradle:**  `./gradlew r --args="irun myprogram.kar"`
 - **Using the JAR:**  `java -jar build/libs/MVM-1.0-SNAPSHOT.jar run myprogram.kar`
-- **Using the alias** `mvm run myprogram.kar`
+- **Using the alias** `mvm irun myprogram.kar`
 This will execute the assembly code, and the output will be printed to the console.
 
 Now that you have MVM set up and running, you can start writing and executing your own assembly programs!  Refer to
