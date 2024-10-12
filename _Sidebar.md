@@ -1,30 +1,32 @@
-### MVM Documentation
+### MVM Documentation  
+warning, docs rewrite   
 
 **Getting Started**
-* [Home](Home) 
-* [Getting Started](Getting-Started)
+* [Home](Home)
+* [Installation and Setup](Getting-Started)
 
-**Assembly Language**
-* [Byte Code overview](Bytecode-Reference)
+**Programming Guide**
+* [Introduction to MVM Assembly](Assembly-Intro)
 * [Instruction Set](Instruction-Set)
-* [Register Types](Register-Types)
-* [Memory Model](Memory-Model)
+* [Registers](Registers)
+* [Memory and Addressing](Memory)
 * [System Calls](System-Calls)
+* [Standard Library](Standard-Library)
 
-**General-Tabulated information**
-* [Syscall Table](System-Calls-Table)
+**Reference Tables**
 * [Instruction Set Table](Instruction-Table)
-* [Error Table](Error-Table)
+* [System Call Table](System-Calls-Table)
+* [Error Codes](Error-Codes)
 * [ASCII Table](ASCII-Table)
 
-#### WARNING. This section has not been updated in a bit. And won’t for awhile
-**VM Architecture**
-* [Architecture Overview](Architecture-Overview) 
+**VM Internals (Advanced)** 
+* [Architecture Overview](Architecture-Overview)
+* [Execution Engine](Execution-Engine)
 * [System Call Implementation](System-Call-Implementation)
 * [Memory Management](Memory-Management)
-* [Execution Engine](Execution-Engine)
-* [Performance Optimization](Performance-Optimization)
-* [Future Enhancements](Future-Enhancements)
+* [Optimizations](Optimizations) 
 
-**Support**
-* [GitHub Repository](https://github.com/ChippyPlus/VM-In-kotlin) 
+
+**Project**
+* [GitHub Repository](https://github.com/ChippyPlus/MVM)
+* [License](License)
