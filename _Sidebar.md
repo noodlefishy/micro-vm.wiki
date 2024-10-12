@@ -23,10 +23,10 @@ warning, docs rewrite
 
 
 **VM Internals (Advanced)** 
-* [Architecture Overview](Architecture-Overview)
-* [Execution Engine](Execution-Engine)
-* [System Call Implementation](System-Call-Implementation)
-* [Memory Management](Memory-Management)
+* [Architecture Overview](Architecture-Overview) 
+* [Execution Engine](Execution-Engine) HASN’T BEEN UPDATED
+* [System Call Implementation](System-Call-Implementation) HASN’T BEEN UPDATED
+* [Memory Management](Memory-Management) HASN’T BEEN UPDATED
 * [Plans](Future-Plans) 
 
 
