@@ -27,7 +27,7 @@ warning, docs rewrite
 * [Execution Engine](Execution-Engine)
 * [System Call Implementation](System-Call-Implementation)
 * [Memory Management](Memory-Management)
-* [Optimizations](Optimizations) 
+* [Future Plans](Future-Plans) 
 
 
 **Project**
