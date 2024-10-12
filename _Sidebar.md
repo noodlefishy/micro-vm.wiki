@@ -18,6 +18,8 @@ warning, docs rewrite
 * [System Call Table](System-Calls-Table)
 * [Error Codes](Error-Codes)
 * [ASCII Table](ASCII-Table)
+* [Standard Library Table](Standard-Library-Table)
+
 
 **VM Internals (Advanced)** 
 * [Architecture Overview](Architecture-Overview)
