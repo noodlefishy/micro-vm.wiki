@@ -24,9 +24,9 @@ warning, docs rewrite
 
 **VM Internals (Advanced)** 
 * [Architecture Overview](Architecture-Overview) 
-* [Execution Engine](Execution-Engine) HASN’T BEEN UPDATED
-* [System Call Implementation](System-Call-Implementation) HASN’T BEEN UPDATED
-* [Memory Management](Memory-Management) HASN’T BEEN UPDATED
+* [Execution Engine](Execution-Engine) NOT UPDATED
+* [System Call Implementation](System-Call-Implementation) NOT UPDATED
+* [Memory Management](Memory-Management) NOT UPDATED
 * [Plans](Future-Plans) 
 
 
