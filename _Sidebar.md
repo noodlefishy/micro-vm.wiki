@@ -32,4 +32,4 @@ warning, docs rewrite
 
 **Project**
 * [GitHub Repository](https://github.com/ChippyPlus/MVM)
-* [License](License)
+* [License](LICENSE)
