@@ -1,100 +1,82 @@
-## System Calls in MVM
+# System Calls
 
-This document provides a detailed description of the system calls supported by the Micro Virtual Machine (MVM). System
-calls provide a mechanism for programs running within the VM to request services from the underlying host operating
-system or the MVM environment.
+System calls in MVM (Micro Virtual Machine) allow your assembly programs to request services from the underlying
+operating system or environment. These services include file operations, gathering system information, and more.
 
-### Overview
+## Making System Calls
 
-System calls extend the functionality of MVM programs, enabling them to perform operations that require interaction with
-the host system, such as:
+The `SYSCALL` instruction executes a system call. Before executing `SYSCALL`, you must set the following registers:
 
-* **File I/O:**  Reading from and writing to files.
-* **Process Management:**  Obtaining process information (not yet fully implemented).
-* **Time:** Retrieving the current system time.
-* **Console Output:**  Displaying text on the console.
+* **S0:** The system call ID (a number that identifies the specific system call).
+* **S1 - S3:** Arguments for the system call (if any). The meaning of these arguments depends on the specific system
+  call being invoked.
 
-### System Call Mechanism
-
-* **`SYSCALL` Instruction:**  The `SYSCALL` instruction is used to initiate a system call.
-* **System Call Number (`S1`):**  The `S1` register must contain the system call number, identifying the desired system
-  call.
-* **Arguments (`S2`, `S3`, `S4`):**  Arguments to the system call (if required) are placed in system registers `S2`,
-  `S3`, and `S4`.
-* **Result (`R2`):** The result of the system call, if any, is typically returned in the `R2` register.
-
-### System Call Table
-
-| System Call Number (S1) | Argument 1 (S2)         | Argument 2 (S3)         | Argument 3 (S4)  | Name of Call   | Description                                                                 | Result (R2)                      | Is Implemented | Notes                                                                                                                 |
-|-------------------------|-------------------------|-------------------------|------------------|----------------|-----------------------------------------------------------------------------|----------------------------------|----------------|-----------------------------------------------------------------------------------------------------------------------|
-| 1                       | File Descriptor         | Buffer Address          | -                | `readFile`     | Reads data from a file into a buffer in memory.                             | Starting address of bytes read   | Yes            | The file descriptor should refer to a file opened in read mode.                                                       |
-| 2                       | File Descriptor         | Buffer Address          | -                | `writeFile`    | Writes data from a buffer in memory to a file.                              | -                                | Yes            | The file descriptor should refer to a file opened in write mode.                                                      |
-| 3                       | Path String             | -                       | -                | `openFile`     | Opens a file specified by the path.                                         | File descriptor                  | Yes            | The path string should be a null-terminated string in memory.                                                         |
-| 4                       | File Descriptor         | -                       | -                | `closeFile`    | Closes the file associated with the file descriptor.                        | -                                | Yes            | -                                                                                                                     |
-| 5                       | Exit Status             | -                       | -                | `exit`         | Terminates the current process with the specified exit status.              | -                                | Yes            | -                                                                                                                     |
-| 6                       | Process ID              | Status                  | -                | `wait`         | Waits for a child process to terminate and retrieves its exit status.       | Exit status of the child process | No             | This system call is not yet implemented.                                                                              |
-| 7                       | File Descriptor         | Buffer Address          | -                | `readSock`     | Reads data from a socket into a buffer.                                     | Number of bytes read             | No             | This system call is not yet implemented.                                                                              | 
-| 8                       | File Descriptor         | Buffer Address          | -                | `writeSock`    | Writes data from a buffer to a socket.                                      | Number of bytes written          | No             | This system call is not yet implemented.                                                                              | 
-| 9                       | Domain                  | Type                    | Protocol         | `socket`       | Creates a new socket with the specified address family, type, and protocol. | Socket descriptor                | No             | This system call is not yet implemented.                                                                              |
-| 10                      | File Descriptor         | Address                 | -                | `bind`         | Binds a socket to a specific network address.                               | -                                | No             | This system call is not yet implemented.                                                                              |
-| 11                      | File Descriptor         | Backlog                 | -                | `listen`       | Puts a socket into listening mode.                                          | -                                | No             | This system call is not yet implemented.                                                                              |
-| 12                      | File Descriptor         | Address                 | -                | `accept`       | Accepts a connection request on a listening socket.                         | Socket descriptor of connection  | No             | This system call is not yet implemented.                                                                              |
-| 13                      | File Descriptor         | Address                 | -                | `connect`      | Establishes a connection to a socket.                                       | -                                | No             | This system call is not yet implemented.                                                                              |
-| 14                      | -                       | -                       | -                | `getTimeOfDay` | Gets the current system time in milliseconds.                               | System time                      | Yes            | -                                                                                                                     |
-| 15                      | Path String             | Arguments Array Address | Environment Vars | `execve`       | Replaces the current process with a new program.                            | -                                | No             | This system call is not yet implemented.                                                                              |
-| 16                      | -                       | -                       | -                | `getpid`       | Retrieves the process ID of the current process.                            | Process ID                       | Yes            | -                                                                                                                     | 
-| 17                      | -                       | -                       | -                | `getuid`       | Retrieves the user ID of the current process.                               | User ID                          | Yes            | -                                                                                                                     |
-| 18                      | -                       | -                       | -                | `getcwd`       | Retrieves the current working directory.                                    | Current working directory        | No             | This system call is not yet implemented.                                                                              |
-| 19                      | Path String             | -                       | -                | `chdir`        | Changes the current working directory.                                      | -                                | No             | This system call is not yet implemented.                                                                              |
-| 20                      | Path String             | -                       | -                | `mkdir`        | Creates a directory.                                                        | -                                | No             | This system call is not yet implemented.                                                                              |
-| 21                      | Path String             | -                       | -                | `rmdir`        | Removes a directory.                                                        | -                                | No             | This system call is not yet implemented.                                                                              |
-| 22                      | Path String             | -                       | -                | `create`       | Creates a file.                                                             | File descriptor                  | No             | This system call is not yet implemented. You might consider using a combination of `openFile` with appropriate flags. | 
-| 23                      | Path String             | -                       | -                | `remove`       | Removes a file.                                                             | -                                | No             | This system call is not yet implemented.                                                                              |
-| 24                      | Address of String Start | -                       | -                | `writeIo`      | Writes a null-terminated string to the console.                             | -                                | Yes            | The address should point to the first character of the null-terminated string in memory.                              | 
-
-### Error Handling
-
-System calls might encounter errors during execution. Common error scenarios include:
-
-* **File Not Found:** The specified file does not exist.
-* **Permission Denied:**  The VM does not have the necessary permissions to access the file or resource.
-* **Invalid Arguments:**  Incorrect arguments were passed to the system call.
-* **Network Errors:**  Problems with network connectivity prevent the socket operation from completing.
-
-When a system call encounters an error, the VM will typically:
-
-1. **Terminate Execution:** Stop the program immediately.
-2. **Print an Error Message:**  Display a message indicating the nature of the error.
-3. **Exit with an Error Code:** Terminate the VM with a specific error code associated with the error type.
-
-### Example: Reading from a File
+System calls typically return a result in register **R2**.
+Some system calls may not return a value.
+All errors
+encountered during system calls will immediately terminate the program.*
 
 ```assembly
-// Open a file for reading
-LIT S1 3               // System call 3 (openFile) 
-STR G1 "input.txt"    // Load the file path into memory, put address in G1
-MOV S2 G1              // Move the file path address into S2 (argument 1)
-SYSCALL                // Execute the system call; the file descriptor is returned in R2
-
-// Read data from the file
-MOV G2 R2              // Move the file descriptor from R2 into G2
-LIT S1 1               // System call 1 (readFile)
-MOV S2 G2              // File descriptor (from G2) to S2 
-LIT S3 100             // Buffer address (example: address 100)
-LIT S4 50              // Number of bytes to read (example: 50)
-SYSCALL
-
-// ... (process the data read from the file) 
-
-// Close the file
-LIT S1 4               // System call 4 (closeFile)
-MOV S2 G2              // File descriptor to S2
-SYSCALL
+LIT S0 14      // System call ID for "time" (get current time)
+SYSCALL        // Execute the system call. The current time is now in R2.
+MOV R2 G1    // Store the returned time from R2 into general register G1.
 ```
 
-### Additional Notes
-* **Security:** System calls are a potential security concern, as they provide a bridge between the VM's isolated
-  environment and the host system. Implement system calls with careful consideration for security implications,
-  especially those related to file access, process management, and network operations.
-* **Future Expansion:** The current set of system calls in MVM is limited. As the VM evolves, additional system calls
-  will be added to provide more functionality and greater control over the host environment.
+## System Call Table
+
+The [System Call Table](System-Calls-Table) provides a comprehensive list of all available system calls, their IDs,
+arguments, and return values.
+
+## Common System Calls
+
+This section describes some of the frequently used system calls:
+
+* **File I/O:**
+	* **`openFile(path)` (ID: 3):** Opens the file specified by the null-terminated string at the memory address in
+	  `S1`. Returns a file descriptor in `R2`.
+	* **`readFile(fd)` (ID: 1):** Reads data from the file identified by the file descriptor (`fd`) in `S1`. Stores the
+	  starting address of the read data in memory in `R2`.
+	* **`writeFile(fd, buffer)` (ID: 2):** Writes data to a file.
+	  holds the file descriptor, and `S2` contains the
+	  starting address of the buffer in memory that holds the data to be written.
+	* **`closeFile(fd)` (ID: 4):** Closes the file specified by the file descriptor in `S1`.
+
+* **Process Management:**
+	* **`exit(exitCode)` (ID: 5):** Terminates the MVM program with the exit code provided in `S1`.
+
+* **System Information:**
+	* **`time()` (ID: 14):** Returns the current time in milliseconds in `R2`.
+	* **`getpid()` (ID: 16):** Returns the process ID of the MVM instance in `R2`.
+	* **`getuid()` (ID: 17):** Returns the user ID in `R2`.
+
+* **Input/Output:**
+	* **`writeIo(stringAddr)` (ID: 24):** Prints the null-terminated string at the memory address in `S1` to the
+	  console.
+	* **`readIo()` (ID: 25):** Reads a line from standard input and stores it as a null-terminated string in memory.
+	  Returns the starting address of the string in `R2`.
+
+* **Array Operations:**
+	* **`createArray(size)` (ID: 26):** Creates an array of the specified `size` (in `S1`).
+	  Returns the base address of
+	  the allocated array in `R2`.
+	* **`arraySet(arrayAddr, index, value)` (ID: 27):** Sets the element at `index` of the array at `arrayAddr` to
+	  `value`. Arguments: `arrayAddr` in `S1`, `index` in `S2`, `value` in `S3`.
+	* **`arrayGet(arrayAddr, index)` (ID: 28):** Returns the value of the element at `index` in the array at address
+	  `arrayAddr`.
+	  Arguments are passed in the same order as `arraySet`.
+	  The element's value is returned in `R2`.
+
+## Example: Writing to a File
+
+```assembly
+// ...get file descriptor (fd) in R1 using openFile...
+
+// String to write (must be null-terminated)
+STR S2 "Hello, file!\n"  // S2 holds the string's address
+
+LIT S0 2    // System call ID for writeFile
+MOV R2 S1   // File descriptor (fd) as the first argument in S1
+CPY S2 S2    // Address of the string to write as the second argument in S2
+SYSCALL      // Call writeFile
+
+```
