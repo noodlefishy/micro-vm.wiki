@@ -27,9 +27,9 @@ warning, docs rewrite
 * [Execution Engine](Execution-Engine)
 * [System Call Implementation](System-Call-Implementation)
 * [Memory Management](Memory-Management)
-* [Future Plans](Future-Plans) 
+* [Plans](Future-Plans) 
 
 
 **Project**
 * [GitHub Repository](https://github.com/ChippyPlus/MVM)
-* [License](LICENSE)
+* [License](https://github.com/ChippyPlus/MVM/blob/master/LICENSE)
