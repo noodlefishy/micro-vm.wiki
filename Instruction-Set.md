@@ -1,307 +1,97 @@
 # Instruction Set
 
-This page provides a detailed reference for the MVM (Micro Virtual Machine) byte-code instruction set. The VM directly
-executes the instructions listed here.
+This page provides detailed descriptions of each instruction in the MVM (Micro Virtual Machine) assembly language.  The instructions are grouped by category to make it easier to find the information you need.
 
-## Overview
 
-MVM employs a simple, human-readable assembly language. Each instruction is represented by a mnemonic (a short,
-descriptive word), followed by zero or more arguments. Instructions are generally executed sequentially, unless a
-control flow instruction alters the execution order.
 
-### Instruction Format
+## Data Transfer Instructions
 
-```
-<instruction_name> <argument_1> <argument_2> ...
-```
+These instructions move data between registers, memory, and the stack.
 
-**Example:**
+* **`LIT register value`:** Loads a 64-bit integer literal (`value`) into the specified `register`.
+	* Example: `LIT G1 10` (Loads the value 10 into register G1)
 
-```assembly
-MOV G1 R4      // Move the value in register G1 to register R4
-ADD G1 G2      // Add the values in G1 and G2, store the result in R4
-               // (Most results are automatically stored in R4, We will take more about this later)
-JMP 10         // Jump to line 10 in the code
-```
+* **`MOV register1 register2`:** Moves the value from `register1` to `register2`.
+	* Example: `MOV G1 G2` (Copies the value from G1 to G2)
 
-## Instruction Categories
+* **`STORE register1 register2`:** Stores the value from `register1` into the memory address held in `register2`.
+	* Example: `STORE G1 G2` (Stores the value of G1 at the memory address contained in G2)
 
-To make it easier to understand and navigate, we group the instructions into categories based on their functionality.
+* **`LOAD register1 register2`:** Loads the value from the memory address held in `register1` into `register2`.
+	* Example: `LOAD G1 G2` (Loads the value at the memory address in G1 into G2)
 
-### Data Transfer Instructions
+* **`PUSH register/value`:** Pushes a value (either a register or a literal value) onto the stack.
+	* Examples: `PUSH G1`, `PUSH 10`
 
-| Instruction | Description                                                               | Argument 1           | Argument 2              |
-|-------------|---------------------------------------------------------------------------|----------------------|-------------------------|
-| MOV         | Moves a value from one register (`argument 1`) to another (`argument 2`). | `source: Register`   | `destination: Register` |
-| LIT         | Loads a literal (a 32-bit integer) into a register (`argument 1`).        | `register: Register` | `literal: Int`          |
+* **`POP register`:** Pops a value from the top of the stack and stores it in the specified `register`.
+	* Example: `POP G1`
 
-### Arithmetic Instructions
+* **`PEEK register`:** Copies the value at the top of the stack into `register` *without* removing it from the stack.
+	* Example: `PEEK G1`
 
-| Instruction | Description                                                                                            | Arguments                                    |
-|-------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------|
-| `ADD`       | Adds the values in the two argument registers and stores the result in R4.                             | `Argument 1 Register`, `Argument 2 Register` |
-| `SUB`       | Subtracts the value in the second argument register from the first and stores the result in R4.        | `Argument 1 Register`, `Argument 2 Register` |
-| `MUL`       | Multiplies the values in the two argument registers and stores the result in R4.                       | `Argument 1 Register`, `Argument 2 Register` |
-| `DIV`       | Divides the value in the first argument register by the second and stores the result (quotient) in R4. | `Argument 1 Register`, `Argument 2 Register` |
-| `MOD`       | Calculates the remainder (modulus) of the division and stores the result in R4.                        | `Argument 1 Register`, `Argument 2 Register` |
-| `EQ`        | Checks if the values in two registers are equal. Sets R4 to 0 if equal, 1 if not.                      | `Argument 1 Register`, `Argument 2 Register` |
+* **`CPY register1 register2`:**  Copies the value of `register1` into `register2`. This is essentially a synonym for `MOV`.  (Consider if you really need both `CPY` and `MOV` or if one is sufficient.)
 
-### Stack Operations
+* **`DEALLOC register`:** This instruction deallocates the memory address held in the `register` by setting the memory at that location to null. Used for freeing memory no longer needed (like strings).
 
-| Instruction | Description                                                            | Arguments              |
-|-------------|------------------------------------------------------------------------|------------------------|
-| `PUSH`      | Pushes a value from a register onto the stack.                         | `Source Register`      |
-| `POP`       | Pops a value from the stack and stores it in the destination register. | `Destination Register` |
-| `PEEK`      | Copies the value at the top of the stack to the destination register.  | `Destination Register` |
 
-### Control Flow Instructions
+## Arithmetic Instructions
 
-| Instruction | Description                                                                       | Arguments                                         |
-|-------------|-----------------------------------------------------------------------------------|---------------------------------------------------|
-| `JMP`       | Unconditionally jumps to the specified line number in the program.                | `Target Instruction Line Number` , `N/A`          |
-| `JZ`        | Jumps to the specified line number if the value in the test register is zero.     | `Target Instruction Line Number`, `Test Register` |
-| `JNZ`       | Jumps to the specified line number if the value in the test register is not zero. | `Target Instruction Line Number`, `Test Register` |
+These instructions perform arithmetic operations. The results are usually stored in `R4`.
 
-### Memory Access Instructions
+* **`ADD op1 op2`:** Adds the values of `op1` and `op2` (which can be registers or literal values).
+* **`SUB op1 op2`:** Subtracts `op2` from `op1`.
+* **`MUL op1 op2`:** Multiplies `op1` by `op2`.
+* **`DIV op1 op2`:** Divides `op1` by `op2` (integer division).
+* **`MOD op1 op2`:** Calculates the remainder when `op1` is divided by `op2`.
+* **`POW register1 register2`:** Raises `register1` to the power of `register2` (integer exponentiation).
 
-| Instruction | Description                                                                    | Arguments                                | 
-|-------------|--------------------------------------------------------------------------------|------------------------------------------|
-| `LOAD`      | Loads a value from the specified memory address into the destination register. | `Memory Address`, `Destination Register` |
-| `STORE`     | Stores the value from the source register into the specified memory address.   | `Source Register`, `Memory Address`      |
+## Bitwise Instructions
 
-### Bitwise Instructions
+These instructions perform bitwise operations. Results are stored in `R3`.
 
-| Instruction | Description                                                                                                 | Arguments                                    |
-|-------------|-------------------------------------------------------------------------------------------------------------|----------------------------------------------|
-| `AND`       | Performs a bitwise AND operation on the values in two registers and stores the result in  R4.               | `Argument 1 Register`, `Argument 2 Register` |
-| `OR`        | Performs a bitwise OR operation on the values in two registers and stores the result in  R4.                | `Argument 1 Register`, `Argument 2 Register` |
-| `XOR`       | Performs a bitwise XOR operation on the values in two registers and stores the result in  R4.               | `Argument 1 Register`, `Argument 2 Register` |
-| `NOT`       | Performs a bitwise NOT operation on the value in the Argument register and stores the result in  R4.        | `Argument Register`, `N/A`                   |
-| `SHL`       | Shifts the bits in the Argument register to the left by the specified amount and stores the result in  R4.  | `Argument Register`, `Shift Amount`          |
-| `SHR`       | Shifts the bits in the Argument register to the right by the specified amount and stores the result in  R4. | `Argument Register`, `Shift Amount`          |
+* **`AND op1 op2`:**  Bitwise AND of `op1` and `op2`.
+* **`OR op1 op2`:**  Bitwise OR.
+* **`XOR op1 op2`:**  Bitwise XOR.
+* **`NOT register`:** Bitwise NOT of the value in `register`.
+* **`SHL register1 register2/value`:** Shifts the bits in `register1` left by the amount specified in `register2` or a literal value.
+* **`SHR register1 register2/value`:** Shifts the bits in `register1` right by the specified amount.
 
-### System Calls
+## Control Flow Instructions
 
-| Instruction | Description                                                                                                | Arguments                                                                          |
-|-------------|------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| `SYSCALL`   | Executes the system call specified by the system call number in S1, using the arguments in S2, S3, and S4. | `System Call Number (S1)`, `Argument 1 (S2)`, `Argument 2 (S3)`, `Argument 3 (S4)` |
+These instructions control the order in which instructions are executed.
 
-### I/O Instructions
+* **`JMP address`:**  Unconditionally jumps to the instruction at `address` (a line number).
+* **`JZ address register`:** Jumps to `address` *if* the value in `register` is zero.
+* **`JNZ address register`:** Jumps to `address` if `register` is *not* zero.
+* **`CALL function_name `:** Calls a subroutine (function). The arguments are passed in F registers, and the return value (if any) is pushed onto the stack.  See [Subroutines](Subroutines) for details.
+* **`RET`:**  Returns from a subroutine. See [Subroutines](Subroutines).
 
-| Instruction | Description                                             | Arguments            |
-|-------------|---------------------------------------------------------|----------------------|
-| `PRINTS`    | Print the value at the top of the stack to the console. | `N/A`                |  
-| `PRINTR`    | Print the value in a specified register                 | `specified register` | 
+## Comparison Instructions
 
-## Argument Types
+These instructions compare two values and store the result in `R4` (0 if true, 1 if false).
 
-* **Registers:** The MVM uses the following register types:
-    * `G1`-`G4`:  General-purpose registers (used for data manipulation).
-    * `S1`-`S4`: System call registers (used for system call arguments).
-    * `R1`-`R4`: Return registers (used for storing results of operations and system calls).
-* **Memory Addresses:** Memory addresses are represented as decimal integers.
-* **Literal Values:** Literal values are also represented as decimal integers.
-* **Strings:** These are ASCII strings that can be loaded into memory. They are represented in double quotes like this
-  `"Hello, World!!!"`
+* **`EQ op1 op2`:** Checks if `op1` is equal to `op2`.
+* **`GT op1 op2`:** Checks if `op1` is greater than `op2`.
+* **`LT op1 op2`:** Checks if `op1` is less than `op2`.
 
-## Additional Notes
+## String Instructions
 
-* **Line Numbering:** Line numbers are implicit and start at 1.
-* **Case Sensitivity:** Instructions and register names are not case-sensitive (e.g., `MOV`, `mov`, and `Mov` are not
-  equivalent).
-* **Comments:** Are allowed after an instruction or use // to write comments on a new line.
-  Comment syntax
+These instructions work with strings (which are represented as null-terminated character arrays in memory).
 
-```assembly
-THINGS // This comment is valid
-THINGS    If thats all the arguments this is valid too
-// So is this comment
- 
-```
+* **`STR register string_literal`:** Stores the `string_literal` (enclosed in double quotes) in memory and places its starting address in the specified `register`.
+* **`STRLEN register`:**  Calculates the length of the string (excluding the null terminator) at the address stored in `register` and stores the length in `R4`.
+* **`STRCMP register1 register2`:**  Compares the two strings at the addresses in `register1` and `register2`.  Sets `R4` to 0 if the strings are equal, 1 if not equal.
+* **`STRCAT register1 register2`:** Concatenates the string at `register2` to the end of the string pointed to by `register1`.  The starting address of the new concatenated string is placed in `R4`.
+* **`STRCPY register1 register2`:** Copies the string from the address in `register1` to the address in `register2`.
 
-## Examples
+## Input/Output Instructions
 
-### Data Transfer Examples
+* **`PRINTS`:** Prints the decimal value at the top of the stack to the console.
+* **`PRINTR register`:** Prints the decimal value in `register` to the console.
+* **`SYSCALL`:** Executes a system call.  See the [System Call Table](System-Calls-Table) for details on system call IDs, arguments, and return values.
 
-* **Load a value into G1:**
 
-  ```assembly
-  LIT G1 10 // Load the value 10 into register G1
-  ```
+## Miscellaneous Instructions
 
-* **Move a value from R4 to G3:**
-
-  ```assembly
-  MOV G3 R4 // Move the value currently in R4 to G3
-  ```
-
-### Arithmetic examples
-
-* **Add two values:**
-
-  ```assembly
-  LIT G1 10 // Load 10 into G1
-  LIT G2 5  // Load 5 into G2
-  ADD G1 G2 // Add G1 and G2 (result stored in R4)
-  ```
-
-* **Subtract two values:**
-
-  ```assembly
-  LIT G1 15 // Load 15 into G1
-  LIT G2 7  // Load 7 into G2
-  SUB G1 G2 // Subtract G2 from G1 (result stored in R4)
-  ```
-
-* **Multiply two values:**
-
-  ```assembly
-  LIT G1 4 // Load 4 into G1
-  LIT G2 6  // Load 6 into G2
-  MUL G1 G2 // Multiply G1 and G2 (result stored in R4)
-  ```
-
-* **Divide two values:**
-
-  ```assembly
-  LIT G1 20 // Load 20 into G1
-  LIT G2 4  // Load 4 into G2
-  DIV G1 G2 // Divide G1 by G2 (result stored in R4)
-  ```
-
-* **Calculate the modulus:**
-
-  ```assembly
-  LIT G1 17 // Load 17 into G1
-  LIT G2 5  // Load 5 into G2
-  MOD G1 G2 // Calculate the remainder of 17 divided by 5 (result stored in R4)
-  ```
-
-* **Check for equality:**
-
-  ```assembly
-  LIT G1 10 // Load 10 into G1
-  LIT G2 10 // Load 10 into G2
-  EQ G1 G2 // Check if G1 and G2 are equal (R4 will be 0 if true, 1 if false)
-  ```
-
-### Stack Operations Examples
-
-* **Push a value onto the stack:**
-
-  ```assembly
-  LIT G1 5 // Load 5 into G1
-  PUSH G1 // Push the value in G1 onto the stack
-  ```
-
-* **Pop a value from the stack:**
-
-  ```assembly
-  POP G2 // Pop the top value from the stack and store it in G2
-  ```
-
-* **Peek at the top of the stack:**
-
-  ```assembly
-  PEEK G3 // Copy the value at the top of the stack to G3 without removing it
-  ```
-
-### Control Flow Examples
-
-* **Jump to line 15:**
-
-  ```assembly
-  JMP 15 // Unconditionally jump to line 15 
-  ```
-
-* **Jump to line 8 if R4 is zero:**
-
-  ```assembly
-  JZ 8 R4 // Jump to line 8 if the value in R4 is zero
-  ```
-
-* **Jump to line 20 if R1 is not zero:**
-
-  ```assembly
-  JNZ 20 R1 // Jump to line 20 if the value in R1 is not zero
-  ```
-
-### Memory Access Instructions Examples
-
-* **Load a value from memory address 1000 into G1:**
-
-  ```assembly
-  LOAD 1000 G1 // Load the value at memory address 1000 into G1
-  ```
-
-* **Store the value in G2 into memory address 2000:**
-
-  ```assembly
-  STORE G2 2000 // Store the value in G2 at memory address 2000
-  ```
-
-### Bitwise Examples
-
-* **Perform a bitwise AND operation:**
-
-  ```assembly
-  LIT G1 0b1100 // Load 12 (binary 1100) into G1
-  LIT G2 0b0110 // Load 6 (binary 0110) into G2
-  AND G1 G2 // Perform bitwise AND (result stored in R4)
-  ```
-
-* **Perform a bitwise OR operation:**
-
-  ```assembly
-  LIT G1 0b1010 // Load 10 (binary 1010) into G1
-  LIT G2 0b0101 // Load 5 (binary 0101) into G2
-  OR G1 G2 // Perform bitwise OR (result stored in R4)
-  ```
-
-* **Perform a bitwise XOR operation:**
-
-  ```assembly
-  LIT G1 0b1011 // Load 11 (binary 1011) into G1
-  LIT G2 0b0110 // Load 6 (binary 0110) into G2
-  XOR G1 G2 // Perform bitwise XOR (result stored in R4)
-  ```
-
-* **Perform a bitwise NOT operation:**
-
-  ```assembly
-  LIT G1 0b1010 // Load 10 (binary 1010) into G1
-  NOT G1 // Perform bitwise NOT (result stored in R4)
-  ```
-
-* **Shift bits to the left:**
-
-  ```assembly
-  LIT G1 0b1010 // Load 10 (binary 1010) into G1
-  LIT G2 2 // Load 2 into G2
-  SHL G1 G2 // Shift the bits in G1 left by 2 places (result stored in R4)
-  ```
-
-* **Shift bits to the right:**
-
-  ```assembly
-  LIT G1 0b1010 // Load 10 (binary 1010) into G1
-  LIT G2 1 // Load 1 into G2
-  SHR G1 G2 // Shift the bits in G1 right by 1 place (result stored in R4)
-  ```
-
-### I/O Examples
-
-* **Print the value at the top of the stack:**
-
-  ```assembly
-  LIT G1 123 // Load 123 into G1
-  PUSH G1 // Push the value in G1 onto the stack
-  PRINTS // Print the value at the top of the stack
-  ```
-
-* **Print the value in G2:**
-
-  ```assembly
-  LIT G2 42 // Load 42 into G2
-  PRINTR G2 // Print the value in G2
-  ```
+* **`INR register`:** Checks if `register` is null. Sets `IF4` to 0 if the register is null, 1 otherwise.
+* **`HELP string`:** Displays help information for the specified instruction or standard library function.
