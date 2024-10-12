@@ -12,6 +12,7 @@ warning, docs rewrite
 * [Memory and Addressing](Memory)
 * [System Calls](System-Calls)
 * [Standard Library](Standard-Library)
+* [Subroutines (Functions)](Subroutines)
 
 **Reference Tables**
 * [Instruction Set Table](Instruction-Table)
