@@ -29,7 +29,7 @@ Here's a simple MVM assembly program that adds two numbers and prints the result
 ```assembly
 LIT G1 5       // Load the literal value 5 into register G1
 LIT G2 10      // Load 10 into G2
-ADD G1 G2      // Add the values in G1 and G2; the result is stored in R4
+ADD G1 G2      // Add the values in G1 and G2. The result is stored in R4
 PRINTR R4      // Print the value in R4 (the result of the addition)
 ```
 
