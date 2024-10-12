@@ -1,107 +1,61 @@
-## Architecture Overview
+# Architecture Overview
 
-This document provides a high-level overview of the Micro Virtual Machine (MVM) architecture. It describes the main
-components of the VM and how they interact to execute programs.
+The MVM (Micro Virtual Machine) is a stack-based virtual machine designed for simplicity and educational purposes. This
+page provides a high-level overview of the VM's architecture, including its key components and how they interact.
 
-### Key Components
+## Key Components
 
-MVM consists of the following main components:
+* **Memory:** A fixed-size linear array of memory locations. Each location stores a 64-bit integer. Memory is addressed
+  using direct addressing (the address is specified directly in the instruction). Strings are stored as null-terminated
+  character arrays. Arrays have a hybrid representation with size metadata followed by elements.
 
-1. **Instruction Decoder:**
+* **Registers:** MVM uses several types of registers:
+	* General Purpose (G0-G9)
+	* System (S0-S3)
+	* Return Value (R0-R9)
+	* Function Arguments (F0-F9)
+	* Internal Function (IF0-IF9)
+	  All registers are 64 bits wide.
 
-* **Purpose:**  Reads and interprets the instructions (bytecode) of the program.
-* **Operation:** The instruction decoder fetches the next instruction from memory and analyzes it to identify:
-    * The instruction mnemonic (e.g. "MOV", "ADD", "JMP").
-    * The operands associated with the instruction (e.g. registers, memory addresses, literal values).
+* **Stack:** A LIFO (Last-In, First-Out) stack used for temporary storage, passing function arguments, and storing
+  function return values. The `PUSH`, `POP`, and `PEEK` instructions operate on the stack.
 
-2. **Execution Engine:**
+* **Program Counter (PC):** A special register that holds the memory address (or in the interpreted version the line
+  number in the code) of the currently executing instruction. The PC is incremented after each instruction (unless a
+  jump or function call modifies it).
 
-* **Purpose:** Executes the decoded instructions.
-* **Operation:** The execution engine performs the actions specified by each instruction. This may involve:
-    * Reading and writing values from registers.
-    * Accessing memory locations.
-    * Performing arithmetic, logical, or stack operations.
-    * Managing the program counter (PC), which points to the next instruction to execute.
-    * Handling system calls.
+* **Instruction Set:** A set of instructions that the VM can execute. These instructions perform operations on
+  registers, memory, and the stack. See the [Instruction Set](Instruction-Set) documentation for details.
 
-3. **Registers:**
+* **Standard Library:** A collection of pre-defined functions implemented either in MVM assembly or Kotlin (using the
+  `Klib` mechanism) to provide common functionalities like string manipulation, input/output, and basic math operations.
+  See the [Standard Library](Standard-Library) documentation.
 
-* **Purpose:** High-speed memory locations that hold data used during program execution.
-* **Types:**
-    * General-Purpose Registers (`G1`-`G4`):  Used for general data manipulation.
-    * System Call Registers (`S1`-`S4`):  Used for passing arguments to system calls.
-    * Return Registers (`R1`-`R4`): Used for storing the results of operations and system calls.
+* **System Calls:** A mechanism for interacting with the host operating system (or environment). System calls are
+  invoked using the `SYSCALL` instruction. See the [System Calls](System-Calls) documentation.
 
-4. **Memory:**
+* **Execution Engine:** The part of the VM that fetches, decodes, and executes instructions. It manages the PC,
+  registers, memory, and the stack.
 
-* **Purpose:** Stores the program's instructions and data.
-* **Model:** MVM uses a flat, fixed-size memory model. All memory locations are directly addressable.
+## Execution Cycle
 
-5. **System Call Handler:**
+The MVM execution engine follows a fetch-decode-execute cycle:
 
-* **Purpose:** Handles requests from guest programs to interact with the underlying operating system or the VM
-  environment.
-* **Operation:** When the execution engine encounters a `SYSCALL` instruction, it invokes the system call handler. The
-  handler determines which system call to execute based on the system call number and dispatches the call to the
-  appropriate function.
+1. **Fetch:** The instruction at the memory address pointed to by the PC is retrieved from memory.
+2. **Decode:** The instruction is decoded to determine its type and operands.
+3. **Execute:** The appropriate operation is performed based on the instruction and its operands. This may involve
+   reading or writing registers, accessing memory, manipulating the stack, or invoking a system call.
+4. **Increment PC:** The program counter is incremented to point to the next instruction in memory (unless the executed
+   instruction was a jump or function call).
 
-6. **Stack:**
+## Subroutine (Function) Calls
 
-* **Purpose:** Provides a LIFO (Last-In, First-Out) data structure used for:
-    * Storing temporary data.
-    * Saving return addresses for function calls.
-* **Implementation:** The stack is implemented using its own set of memory of a size of 32
+The `CALL` instruction is used to invoke subroutines (functions). Arguments are passed in the F registers, and the
+return value (if any) is pushed onto the stack. The `RET` instruction returns control to the caller.
 
-### Data Flow
+## Error Handling
 
-1. **Fetch:** The instruction decoder fetches the next instruction from memory, using the program counter (PC) to
-   determine the address.
-2. **Decode:** The instruction decoder analyses the instruction to identify the mnemonic and operands.
-3. **Execute:** The execution engine performs the actions specified by the instruction.
-4. **Update PC:** The program counter is updated to point to the next instruction.
-
-### Error Handling
-
-The VM is designed to detect and handle various errors that might occur during execution:
-
-* Invalid instructions
-* Invalid register access
-* Invalid memory accesses
-* Stack overflows and underflow
-* Arithmetic errors
-* System call errors
-
-Error handling is done using exceptions. When an error is detected, the VM throws an exception, which is caught and
-handled by the appropriate exception handler, which always ends in the main process being terminated
-
-### Simplified Diagram
-A horrendous diagram
-
-```
-+-----------------+
-| Instruction     |
-| Decoder        |------>+------------------+
-+-----------------+       | Execution Engine |------>+---------------+
-                          +------------------+       | System Call    |
-                                                      | Handler       |
-                          +-----------------+       +---------------+
-                          | Registers         |
-                          +-----------------+
-
-                          +-----------------+
-                          | Memory           |
-                          +-----------------+
-
-                          +-----------------+
-                          | Stack            |
-                          +-----------------+
-```
-
-### Key Points:
-
-* **Modular Design:** The VM's components are separated for clarity and ease of understanding.
-* **Simple Execution Model:** The fetch-decode-execute cycle is straightforward.
-* **Limited Features:** MVM is a micro VM designed for education and experimentation; it has a limited set of features
-  compared to full-fledged VMs.
-
+Errors during program execution (e.g. invalid register access, memory violations, division by zero, system call errors)
+cause exceptions, which immediately terminate the program. Specific error codes are used to indicate the type of error.
+See the [Error Codes](Error-Codes) documentation.
 
