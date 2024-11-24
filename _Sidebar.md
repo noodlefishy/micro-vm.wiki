@@ -1,35 +1,68 @@
-### MVM Documentation  
-warning, docs rewrite   
+### Micro Virtual Machine (MVM) Documentation
 
 **Getting Started**
 * [Home](Home)
 * [Installation and Setup](Getting-Started)
 
-**Programming Guide**
-* [Introduction to MVM Assembly](Assembly-Intro)
+**µVM Assembly Language**
+* [Introduction to µVM Assembly](Assembly-Intro)
 * [Instruction Set](Instruction-Set)
+    - [Instruction Set Table](Instruction-Table)
 * [Registers](Registers)
-* [Memory and Addressing](Memory)
-* [System Calls](System-Calls)
-* [Standard Library](Standard-Library)
-* [Subroutines (Functions)](Subroutines)
+    - [General Purpose Registers](Registers#general-purpose-registers)
+    - [System Registers](Registers#system-registers)
+    - [Return Registers](Registers#return-registers)
+    - [Floating-Point Registers](Registers#floating-point-registers)
+    - [Intel Registers](Registers#intel-registers)
+* [Data Types](DataTypes)
+* [Memory Model](Memory-Model)
+    - [Memory Addressing](Memory-Model#memory-addressing)
+    - [String Storage](Memory-Model#string-storage)
+    - [Array Storage](Memory-Model#array-storage)
+    - [Dynamic Memory Allocation](Memory-Model#dynamic-memory-allocation)
 
-**Reference Tables**
-* [Instruction Set Table](Instruction-Table)
-* [System Call Table](System-Calls-Table)
+**Standard Library**
+* [Standard Library Overview](Standard-Library)
+    - [Standard Library Table](Standard-Library-Table)
+* [String Functions](Standard-Library#string-functions)
+* [Array Functions](Standard-Library#array-functions)
+* [Math Functions](Standard-Library#math-functions)
+* [I/O Functions](Standard-Library#io-functions)
+* [Conversion Functions](Standard-Library#conversion-functions)
+
+**System Calls**
+* [System Call Overview](System-Calls)
+    - [System Call Table](System-Calls-Table)
+* [File System Calls](System-Calls#file-system-calls)
+* [Process Management Calls](System-Calls#process-management-calls)
+* [IPC Calls](System-Calls#ipc-calls)  (If implemented)
+* [Other System Calls](System-Calls#other-system-calls)
+
+**µVM Kernel (OS)**
+* [Kernel Overview](Architecture-Overview)
+* [Scheduler](Scheduler)
+    - [Scheduling Algorithms](Scheduler#scheduling-algorithms)
+* [Process Management](Process-Management)
+    - [Process Control Block (PCB)](/Process-Control-Block)
+* [Memory Management](Memory-Management)
+    - [Heap Management](Memory-Management#heap-management)
+* [Virtual Devices](Virtual-Devices)
+    - [Virtual File System (VFS)](/Virtual-File-System)
+    - [Other Virtual Devices](Virtual-Devices#other-virtual-devices)
+* [Interrupts](Interrupts) (If implemented)
+* [System Call Implementation](System-Call-Implementation)
+
+**Error Handling**
 * [Error Codes](Error-Codes)
+* [Error Register Table](Informational-Registers) 
+
+**Advanced Topics**
+* [Bytecode Format](Byte-Code-Reference)
+* [Future Enhancements](Future-Plans)
+
+**Appendix**
 * [ASCII Table](ASCII-Table)
-* [Standard Library Table](Standard-Library-Table)
 
-
-**VM Internals (Advanced)** 
-* [Architecture Overview](Architecture-Overview) 
-* [Execution Engine](Execution-Engine) NOT UPDATED
-* [System Call Implementation](System-Call-Implementation) NOT UPDATED
-* [Memory Management](Memory-Management) NOT UPDATED
-* [Plans](Future-Plans) 
-
-
-**Project**
-* [GitHub Repository](https://github.com/ChippyPlus/MVM)
-* [License](https://github.com/ChippyPlus/MVM/blob/master/LICENSE)
+**Project Information**
+* [GitHub Repository](https://github.com/ChippyPlus/micro-vm)
+* [License](https://github.com/ChippyPlus/micro-vm/blob/main/LICENSE)
