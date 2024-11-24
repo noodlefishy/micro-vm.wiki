@@ -35,7 +35,7 @@
     - [System Call Table](System-Calls-Table)
 * [File System Calls](System-Calls#file-system-calls)
 * [Process Management Calls](System-Calls#process-management-calls)
-* [IPC Calls](System-Calls#ipc-calls)  (If implemented)
+* [IPC Calls](System-Calls#ipc-calls)
 * [Other System Calls](System-Calls#other-system-calls)
 
 **Kernel + OS**
@@ -49,7 +49,7 @@
 * [Virtual Devices](Virtual-Devices)
     - [Virtual File System (VFS)](/Virtual-File-System)
     - [Other Virtual Devices](Virtual-Devices#other-virtual-devices)
-* [Interrupts](Interrupts) (If implemented)
+* [Interrupts](Interrupts) 
 * [System Call Implementation](System-Call-Implementation)
 
 **Error Handling**
