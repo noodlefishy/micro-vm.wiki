@@ -4,7 +4,7 @@
 * [Home](Home)
 * [Installation and Setup](Getting-Started)
 
-**µVM Assembly Language**
+**Assembly Language**
 * [Introduction to µVM Assembly](Assembly-Intro)
 * [Instruction Set](Instruction-Set)
     - [Instruction Set Table](Instruction-Table)
@@ -38,7 +38,7 @@
 * [IPC Calls](System-Calls#ipc-calls)  (If implemented)
 * [Other System Calls](System-Calls#other-system-calls)
 
-**µVM Kernel (OS)**
+**Kernel + OS**
 * [Kernel Overview](Architecture-Overview)
 * [Scheduler](Scheduler)
     - [Scheduling Algorithms](Scheduler#scheduling-algorithms)
@@ -65,4 +65,4 @@
 
 **Project Information**
 * [GitHub Repository](https://github.com/ChippyPlus/micro-vm)
-* [License](https://github.com/ChippyPlus/micro-vm/blob/main/LICENSE)
+* [License](https://github.com/ChippyPlus/micro-vm/blob/master/LICENSE)
