@@ -5,7 +5,7 @@
 * [Installation and Setup](Getting-Started)
 
 **Assembly Language**
-* [Introduction to µVM Assembly](Assembly-Intro)
+* [Introduction to the Assembly](Assembly-Intro)
 * [Instruction Set](Instruction-Set)
     - [Instruction Set Table](Instruction-Table)
 * [Registers](Registers)
@@ -62,6 +62,11 @@
 
 **Appendix**
 * [ASCII Table](ASCII-Table)
+* [Instruction Set Table](Instruction-Table)
+* [Informational Registers](Informational-Registers)
+* [System Call Table](System-Calls-Table)
+* [Standard Library Table](Standard-Library-Table)
+
 
 **Project Information**
 * [GitHub Repository](https://github.com/ChippyPlus/micro-vm)
