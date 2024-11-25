@@ -1,85 +1,85 @@
 ## Getting Started with MVM
 
-This guide will help you get MVM (Micro Virtual Machine) set up and running, so you can start executing assembly code.   
-This getting started is only for MacOS & Linux.   
+This guide helps you set up and run the Micro Virtual Machine (MVM) to execute assembly code.  This guide is for macOS and Linux systems.
+
 ### Prerequisites
 
-* **Java Development Kit (JDK):** MVM is written in Kotlin, which requires a JDK. Make sure you have JDK 17 or later
-  installed. You can download it
-  from [https://www.oracle.com/java/technologies/downloads/](https://www.oracle.com/java/technologies/downloads/).
+* **Java Development Kit (JDK):** MVM is written in Kotlin, which requires a JDK. Ensure you have JDK 17 or later installed.  You can download it from [https://www.oracle.com/java/technologies/downloads/](https://www.oracle.com/java/technologies/downloads/).
 
 ### Installation
 
 1. **Clone the Repository:**
    ```bash
-   git clone --depth 1 https://github.com/ChippyPlus/MVM.git
+   git clone --depth 1 https://github.com/ChippyPlus/micro-vm.git
    ```
 
 2. **Navigate to the Project Directory:**
    ```bash
-   cd MVM
+   cd micro-vm
+   ```
+
+### Building the Project
+
+1. **Execute with Gradle:** This builds the project and creates the executable JAR file.
+   ```bash
+   ./gradlew build
    ```
 
 ### Running Assembly Code
 
 You can run your MVM assembly code (`.kar` files) using the following methods:
 
-**Method 1: Using Gradle (Recommended for Development)**  
-You need to run this command first for the build if you want to use the other methods.   
+**Method 1: Using Gradle (Recommended for Development)**
 
-1. **Execute with Gradle:**
+1. **Execute with Gradle:** This runs the MVM from the JAR file, executing a `.kar` file provided as an argument.
    ```bash
    ./gradlew r --args="irun <path_to_assembly_file.kar>"
    ```
-   Replace `<path_to_assembly_file.kar>` with the actual path to your assembly file. For example:
+   Replace `<path_to_assembly_file.kar>` with the path to your assembly file. For example:
    ```bash
-   ./gradlew r --args="irun src/main/resources/main.kar" 
+   ./gradlew r --args="irun src/main/resources/programs/helloworld.kar"
    ```
 
 **Method 2: Using the Executable JAR**
 
-1. **Locate the JAR:** After building the project, find the JAR file (`MVM-1.0-SNAPSHOT.jar` or similar) in the
-   `build/libs/` directory.
+1. **Locate the JAR:** After building the project, find the JAR file (`MVM-1.0.jar` or similar) in the `build/libs/` directory.
 2. **Run with Java:**
    ```bash
-   java -jar build/libs/MVM-1.0-SNAPSHOT.jar irun <path_to_assembly_file.kar>
+   java -jar build/libs/MVM-1.0.jar irun <path_to_assembly_file.kar>
    ```
 
-**Method 3: Using an alias**
+**Method 3: Using an Alias**
 
-1. **Create an alias for method 2**
-    ```bash
-   alias mvm="java -jar build/libs/MVM-1.0-SNAPSHOT.jar"
+1. **Create an alias:** This creates a shell alias to simplify running the MVM.
+   ```bash
+   alias mvm="java -jar build/libs/MVM-1.0.jar"
    ```
-2. **Run with the alias**
-    ```bash
+2. **Run with the alias:**
+   ```bash
    mvm irun <path_to_assembly_file.kar>
    ```
 
+### Clean Up
 
-## Clean up  
-If you dont plan on building again I recommend deleting gradle from your system.   
+If you do not plan to build the project again, it's recommended to remove the Gradle cache files:
+
 ```bash
 rm -rf ~/.gradle
 ```
 
 ### Example
 
-Here is a simple example of an MVM assembly program (`myprogram.kar`):
+Here's a simple MVM assembly program (`myprogram.kar`):
 
 ```assembly
-// Example program to print the number 10
-LIT G1 10       // Load the value 10 into register G1
-PUSH G1         // Push G1 onto the stack
-PRINTS          // Print what's on the stack
+// Example HelloWorld program 
+
+STR F1 "Hello, World!"   // Load string into memory and returns pointer to F1
+call println             // Prints the string located in F1 to stdout
+
 ```
 
-To run this program, you would use one of the following commands:
+To run this program, use one of the above commands, replacing `<path_to_assembly_file.kar>` with `myprogram.kar`. The output will be printed to the console.
 
-- **Using Gradle:**  `./gradlew r --args="irun myprogram.kar"`
-- **Using the JAR:**  `java -jar build/libs/MVM-1.0-SNAPSHOT.jar run myprogram.kar`
-- **Using the alias** `mvm irun myprogram.kar`
-This will execute the assembly code, and the output will be printed to the console.
+Now you can start writing and executing your own assembly programs. Refer to the [Instruction Table](Instruction-Table) for a list of instructions and their syntax.
 
-Now that you have MVM set up and running, you can start writing and executing your own assembly programs!  Refer to
-the [Instruction Table](Instruction-Table) for a detailed list of instructions and their syntax. 
