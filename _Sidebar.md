@@ -20,7 +20,7 @@
     - [Memory Addressing](Memory-Model#memory-addressing)
     - [String Storage](Memory-Model#string-storage)
     - [Array Storage](Memory-Model#array-storage)
-    - [Dynamic Memory Allocation](Memory-Model#dynamic-memory-allocation)
+
 
 **Standard Library**
 * [Standard Library Overview](Standard-Library)
