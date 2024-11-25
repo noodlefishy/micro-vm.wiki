@@ -1,67 +1,62 @@
-# Introduction to MVM Assembly
+# Introduction to MVM Assembly Language
 
 This page provides a gentle introduction to the MVM (Micro Virtual Machine) assembly language. MVM assembly is a
-low-level language designed for a simple, stack-based virtual machine. It allows you to write programs by providing a
-set of instructions that manipulate data stored in registers, memory, and on the stack.
+low-level language designed for a simple, time-sharing virtual machine. It allows you to write programs by providing a
+set of instructions that manipulate data stored in registers and memory. The virtual machine manages multiple processes
+concurrently.
 
 ## Basic Concepts
 
-* **Registers:** MVM has several types of registers, which are like small storage locations within the VM:
-	* **General Purpose Registers (G0-G9):** Used for general computations and data storage.
-	* **System Registers (S0-S3):** Used for system calls (interactions with the operating system).
-	* **Return Registers (R0-R9):** Used to store the results of operations or function calls.
-	* **Function Registers (F0-F9):** Specifically used for passing arguments to functions.
-	* **Internal Function Registers (IF0-IF9):** Used internally by the standard library functions.
-
-* **Memory:** MVM has a fixed amount of memory, which can be accessed using memory addresses. Each memory address holds
-  a 64-bit integer.
-
-* **Stack:** The stack is a LIFO (Last-In, First-Out) data structure used for temporary storage, passing arguments to
-  functions, and storing return values.
-
-* **Instructions:** Instructions tell the VM what operations to perform. Each instruction has a mnemonic (a short name,
-  like `ADD` or `MOV`) and usually one or more operands (arguments).
+* **Registers:** The MVM uses several types of registers:
+	* **General Purpose Registers (G1-G10):** Used for general computations and data storage.
+	* **System Registers (S1-S4):** Used for passing arguments to system calls.  `S1` holds the system call ID.
+	* **Return Registers (R1-R10):** Used to store the results of operations and system calls.
+	* **Function Argument Registers (F1-F10):** Used for passing arguments to functions.
+	* **Floating-Point Registers (X1-X10):** Used for floating-point arithmetic.
+	* **Intel Registers (I1-I10):** Hold status flags and other information.
+* **Memory:** The MVM has a fixed amount of memory, accessed using addresses. Each address holds a 64-bit integer.
+* **Stack:** A last-in, first-out (LIFO) data structure for temporary storage. Used for function calls return values.
+* **Instructions:** Instructions specify operations. Each instruction has a mnemonic (e.g., `ADD`, `MOV`) and
+  arguments (operands).
+* **System Calls:** Functions to interact with the operating system (OS plus Kernel), such as file I/O, process
+  management, and more. These are invoked using the `SYSCALL` instruction, which takes the system call ID as an
+  argument.
 
 ## Example Program
 
-Here's a simple MVM assembly program that adds two numbers and prints the result:
+This simple program adds two numbers and prints the result:
 
 ```assembly
-LIT G1 5       // Load the literal value 5 into register G1
-LIT G2 10      // Load 10 into G2
-ADD G1 G2      // Add the values in G1 and G2. The result is stored in R4
-PRINTR R4      // Print the value in R4 (the result of the addition)
+LIT G1 10      // Load 10 into G1
+LIT G2 5       // Load 5 into G2
+ADD G1 G2 R1   // Add G1 and G2; result in R4
+PRINTR R1      // Print the value in R4 (15)
 ```
 
-**Explanation:**
+## Key Instruction Categories
 
-1. `LIT G1 5`:  This instruction loads the literal value `5` into general-purpose register `G1`.
-2. `LIT G2 10`: This loads `10` into register `G2`.
-3. `ADD G1 G2`: This instruction adds the values in `G1` and `G2`. The result of the addition is automatically stored in
-   the return register `R4`.
-4. `PRINTR R4`: This instruction prints the decimal representation of the value currently stored in register `R4` (which
-   is 15 in this case).
-
-## Key Instruction Types
-
-* **Data Transfer:**  `MOV`, `LIT`, `STORE`, `LOAD`, `PUSH`, `POP`, `PEEK`, `CPY`
-* **Arithmetic:** `ADD`, `SUB`, `MUL`, `DIV`, `MOD`, `POW`, `INC`, `DEC`, `NEG`
-* **Bitwise:**  `AND`, `OR`, `XOR`, `NOT`, `SHL`, `SHR`
-* **Control Flow:** `JMP`, `JZ` (jump if zero), `JNZ` (jump if not zero), `CALL`, `RET`
-* **String Operations:** `STR`, `STRLEN`, `STRCMP`, `STRCAT`, `STRCPY`
-* **Input/Output:** `PRINTS`, `PRINTR`, `SYSCALL` (for system calls like `readIo`, `writeIo`)
-* **Miscellaneous:** `INR`, `DEALLOC`, `HELP`
+* **Data Transfer:** `LIT`, `XLIT`, `MOV`, `STORE`, `LOAD`, `PUSH`, `POP`, `PEEK`, `CPY`, `SETTYPE`, `DEALLOC`
+* **Arithmetic:** `ADD`, `SUB`, `MUL`, `DIV`, `MOD`, `POW`,
+* **Bitwise:** `AND`, `OR`, `XOR`, `NOT`, `SHL`, `SHR`
+* **XFloats:** `XADD`, `XSUB`, `XMUL`, `XDIV`, `XMOD`, `XPOW`, `ITOF`,    `FTOI`
+* **Control Flow:** `JMP`, `JZ`, `JNZ`, `CALL`, `RET`
+* **String:** `STR`
+* **I/O:** `PRINTS`, `PRINTR`
+* **System Calls:** `SYSCALL`
+* **Miscellaneous:** `INR`, `HELP`, `SLEEP`
 
 ## Further Learning
 
-See the following pages for more details:
+For detailed information, refer to:
 
-* [Instruction Set](Instruction-Set): Detailed explanations of each instruction.
-* [Registers](Registers):  Information about the different register types.
-* [Memory and Addressing](Memory):  How to work with memory in MVM assembly.
-* [System Calls](System-Calls):  How to interact with the operating system.
-* [Standard Library](Standard-Library):  Learn about pre-defined functions available in MVM.
-* [Subroutines (Functions)](Subroutines): How to define and use functions (subroutines) in your MVM code.
+* [Instruction Set](Instruction-Set): Detailed explanation of each instruction.
+* [Registers](Registers): Information on the different register types.
+* [Memory Model](Memory-Model): How memory is organised and accessed.
+* [System Calls](System-Calls): How to interact with the OS kernel.
+* [Standard Library](Standard-Library): Overview of available functions.
 
-This introduction gives you a basic understanding of MVM assembly. Start with simple programs and gradually explore the
-more advanced features as you become comfortable with the fundamentals.
+This introduction provides a foundation for understanding the MVM assembly language. You can start writing programs
+after
+understanding the basic concepts and then explore more advanced features.
+
+
