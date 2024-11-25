@@ -27,8 +27,10 @@
     - [Standard Library Table](Standard-Library-Table)
 * [String Functions](Standard-Library#string-functions)
 * [Array Functions](Standard-Library#array-functions)
-* [Math Functions](Standard-Library#math-functions)
+* [Maths Functions](Standard-Library#maths-functions)
+* [Clean Functions](Standard-Library#clean-functions)
 * [I/O Functions](Standard-Library#io-functions)
+* [System Functions](Standard-Library#system-functions)
 * [Conversion Functions](Standard-Library#conversion-functions)
 
 **System Calls**
