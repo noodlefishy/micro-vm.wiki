@@ -40,7 +40,7 @@ These registers typically hold the results of operations (arithmetic, comparison
 - `R6` conventionally holds results from `INR` instructions.
 
 ```assembly
-add G1 G2`R4   ; Result of addition is in R4
+add G1 G2 R4   // Result of addition is in R4
 ```
 
 ### Function Argument Registers (F1-F10)
