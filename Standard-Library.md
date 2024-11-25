@@ -6,7 +6,7 @@ The MVM standard library provides reusable functions to enhance MVM programs. Th
 
 The standard library is structured into the following modules:
 
-### strings
+### String Functions
 
 This module provides string manipulation functions. Functions operate on null-terminated strings, and memory management is handled automatically.  The available functions are:
 
@@ -16,7 +16,7 @@ This module provides string manipulation functions. Functions operate on null-te
 - `strlen`: Returns the length of a string.
 
 
-### arrays
+### Array Functions
 
 This module provides array-related functions. The functions support array creation, access, and manipulation. Arrays created with `createArray` can be cleared using `clean.array`.  The available functions are:
 
@@ -24,7 +24,7 @@ This module provides array-related functions. The functions support array creati
 - `get`: Gets an element from an array. Returns the element's value.
 - `size`: Returns the size of an array.
 
-### maths
+### Math Functions
 
 This module contains standard mathematical functions. For floating-point functions, operands must be of the same type.  The functions are:
 
@@ -36,14 +36,14 @@ This module contains standard mathematical functions. For floating-point functio
 - `sq`: Squares a value.
 
 
-### clean
+### Clean Functions
 
 This module handles clearing parts of memory automatically. The functions are
 
 - `array`: Clears an array.
 - `string`: Clears a string.
 
-### io
+### IO Functions
 
 This module handles simple I/O operations, including console input and output.  The functions are:
 
@@ -51,14 +51,14 @@ This module handles simple I/O operations, including console input and output.  
 - `readln`: Reads a line of input from standard input and returns its address.
 
 
-### sys
+### System Functions
 
 This module is responsible for system-related functions The functions are
 
 - `exit`: Exits the program
 
 
-### conversion
+### Conversion Functions
 
 This module contains data type conversion functions.  The available functions are:
 
@@ -82,6 +82,4 @@ Arguments are passed in F registers (F1, F2, etc.), and the return value (if any
 ## Further Information
 
 Refer to the [Standard Library Table](Standard-Library-Table) for detailed information on each function, including argument types and return values.
-
-
 
