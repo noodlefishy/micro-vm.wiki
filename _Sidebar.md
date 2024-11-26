@@ -51,7 +51,6 @@
 * [Virtual Devices](Virtual-Devices)
     - [Virtual File System (VFS)](Virtual-Devices#virtual-file-system-vfs)
     - [Other Virtual Devices](Virtual-Devices#other-virtual-devices)
-* [Interrupts](Interrupts) 
 * [System Call Implementation](System-Call-Implementation)
 
 **Error Handling**
