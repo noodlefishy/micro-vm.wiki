@@ -39,7 +39,7 @@
 * [File System Calls](System-Calls#file-system-calls)
 * [Process Management Calls](System-Calls#process-management-calls)
 * [IPC Calls](System-Calls#ipc-calls)
-* [Host OS Calls](System-Call#host-os-calls)
+* [Host OS Calls](System-Calls#host-os-calls)
 * [Other System Calls](System-Calls#other-system-calls)
 
 **Kernel + OS**
