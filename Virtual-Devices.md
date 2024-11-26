@@ -5,6 +5,11 @@ operating system (kernel). These devices are implemented as drivers within the k
 
 ## Virtual File System (VFS)
 
+**Keynote!!!**
+This is only in a specific branch in [vfs-v2](https://github.com/ChippyPlus/micro-vm/tree/vfs-v2).
+And all of these features aren’t yet available in master
+
+
 The virtual file system (VFS) is a crucial virtual device, providing file system functionality within the MVM. The VFS
 is implemented as a driver within the kernel (`os/drivers/VFS.kt`). It handles file and directory operations. The VFS is
 persistent, using a file (`vfs.fs`) to save and load its state. System calls provide access to the VFS.
@@ -29,9 +34,6 @@ The VFS uses the following data structures:
 
 ### VFS System Calls
 
-Keynote.
-This is only in a specific branch in [vfs-v2](https://github.com/ChippyPlus/micro-vm/tree/vfs-v2).
-And all of these features aren’t yet available in master
 
 The VFS is accessed using the following system calls:
 
