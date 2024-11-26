@@ -49,7 +49,7 @@
 * [Process Management](Process-Management)
     - [Process Control Block (KProcess)](Process-Management#Process-Control-Block-kprocess)
 * [Virtual Devices](Virtual-Devices)
-    - [Virtual File System (VFS)](Virtual-Devices#virtual-file-system)
+    - [Virtual File System (VFS)](Virtual-Devices#virtual-file-system-vfs)
     - [Other Virtual Devices](Virtual-Devices#other-virtual-devices)
 * [Interrupts](Interrupts) 
 * [System Call Implementation](System-Call-Implementation)
