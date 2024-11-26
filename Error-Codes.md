@@ -1,7 +1,5 @@
 # MVM Error Codes
 
-This table lists the error codes used by the MVM, along with their corresponding exception types and descriptions.  These error codes are used to signal that an error has occured.  Error codes are generally used to signal non-critical errors, allowing the program to handle them gracefully.  Critical errors will halt the VM.
-
 
 | Error Code | Exception Name                        | Description                                                                                                                               | Notes                                                                                                                                                 |
 |------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
