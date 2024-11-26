@@ -1,127 +1,50 @@
-# Future Enhancements
+# Plans & Enhancements
 
-This page outlines potential future enhancements and features for the MVM (Micro Virtual Machine) project. These
-enhancements are categorized to provide a roadmap for the VM's evolution.
+## I. Language and Runtime Enhancements
 
-## Core VM Improvements
+1. **Customizable Syntax:** Allow users to define their own syntax for MVM assembly language, enabling domain-specific languages or personalized coding styles.
+2. **Built-in Data Structures:** Implement built-in support for more complex data structures like hash maps, trees, and graphs, accessible through standard library functions or new instructions.
+3. **Type Inference:** Add type inference to your higher-level language (if you create one), reducing the need for explicit type declarations.
+4. **Automatic Memory Management:**  Explore garbage collection algorithms (mark-and-sweep, reference counting) to automate memory management and prevent memory leaks.
+5. **Reflection API:** Allow programs running in the VM to inspect and manipulate their own structure and behavior (e.g., access register values, inspect the call stack).
+6. **Dynamic Linking:** Enable dynamic linking of libraries or modules, allowing programs to load and use external code at runtime.
 
-1. **Variable-Sized Memory:** Implement dynamic memory allocation and deallocation, allowing programs to request and
-   release memory as needed. This would require new system calls (e.g., `malloc`, `free`) and potentially a garbage
-   collector.
-2. **Garbage Collection:** Explore different garbage collection algorithms (mark-and-sweep, reference counting) to
-   manage memory automatically and prevent memory leaks.
-3. **Enhanced Instruction Set:** Add more instructions to support more complex operations and data types directly in the
-   assembly language.
-4. **Floating-Point Support:** Introduce floating-point data types and instructions for floating-point arithmetic.
-5. **Exception Handling:** Implement a more sophisticated exception handling mechanism (beyond just terminating the
-   program). This could involve exception handlers, try-catch blocks, or other error recovery strategies.
-6. **Multithreading:** Add support for multiple threads of execution within the VM. This would be a significant
-   architectural change.
-7. **Interrupts:** Implement interrupt handling, allowing the VM to respond to external events or signals.
-8. **Virtual Memory:** Implement virtual memory to give programs the illusion of a larger address space than physically
-   available.  (Advanced)
-9. **Security Features:** Explore sandboxing and other security mechanisms to restrict the actions of MVM programs.
-10. **Just-In-Time (JIT) Compilation:** Explore JIT compilation to translate frequently executed bytecode into native
-	machine code for improved performance.
-11. **Hardware Support:** Add instructions to interface with real hardware.
+## II.  Virtualisation and System-Level Features
 
-## Data Structures and Types
+7. **Nested Virtualisation:** Allow running a VM *inside* your MVM!  (Requires careful resource management).
+8. **Hardware Emulation (Beyond Simple Devices):** Emulate more complex hardware, like a simplified GPU, sound card, or network card with packet routing capabilities.
+9. **Virtual Machine Introspection:** Provide tools or system calls that allow VM programs to inspect and modify the VM's state.
+10. **Snapshots and Checkpointing:** Enable saving and restoring the complete VM state or creating checkpoints during program execution for debugging and fault tolerance.
+11. **Process Migration:** Allow migrating running processes between different instances of your MVM (if you have multiple VMs running).
+12. **System Call Sandboxing:** Implement security mechanisms to restrict system call access for untrusted programs.
 
-12. **Native Array Support:** Implement native array types with bounds checking and built-in array operations (length,
-	access, modification) directly in the VM.
-13. **Other Data Structures:** Add support for data structures like stacks, queues, linked lists, hash tables, and
-	trees. This might involve new instructions or standard library functions.
-14. **User-Defined Types:** Allow users to define their own data structures or record types (like structs in C).
-15. **Object-Oriented Features (Long-term):** Consider if and how to add basic object-oriented features (classes,
-	objects, methods) to MVM assembly language.
+## III.  Concurrency and Parallelism
 
-## Standard Library Enhancements
+13. **User-Level Threads:** Implement user-level threads within the VM, managed by a user-space thread library.
+14. **Multicore Support:** Extend the VM to support multiple emulated cores, enabling true parallelism.  (Requires a more sophisticated scheduler.)
+15. **Asynchronous I/O:** Implement asynchronous I/O operations for virtual devices, allowing processes to continue execution while waiting for I/O to complete.
+16. **SIMD (Single Instruction, Multiple Data) Instructions:** Add SIMD instructions to perform parallel operations on vectors of data.
 
-16. **Modular Standard Library:** Organize the standard library into well-defined modules (string, math, I/O, etc.) with
-	clear interfaces.
-17. **More String Functions:** Implement more advanced string functions, such as regular expression matching,
-	formatting, and character encoding/decoding.
-18. **Expanded Math Library:** Add more mathematical functions (trigonometric, logarithmic, etc.) especially if
-	floating-point support is added.
-19. **I/O Improvements:** Provide buffered I/O and formatted output functions.
-20. **Networking Support:** Add system calls and standard library functions for network communication (sockets).
-21. **Date/Time Functions:** Provide functions for working with dates and times.
+## IV.  Debugging and Development Tools
 
-## Tooling and Development
+17. **Time-Travel Debugging:** Implement a debugger that allows stepping backward through program execution to analyze program behavior.
+18. **Code Coverage Analysis:** Add tools to measure code coverage during testing.
+19. **Performance Profiler:** Develop tools to profile CPU usage, memory access patterns, and other performance metrics.
+20. **Bytecode Disassembler:** Create a tool to disassemble MVM bytecode back into assembly language for easier analysis.
 
-22. **Improved Debugger:** Enhance the debugger with features like breakpoints, stepping, variable inspection, and stack
-	tracing.
-23. **Assembler:** Create a more sophisticated assembler with support for macros, symbolic constants, and better error
-	reporting.
+## V. Advanced VM Features
 
-## Language Features
+21. **Just-in-Time (JIT) Compiler:** Compile frequently executed bytecode into native machine code for performance gains (challenging, as it's architecture-specific).
+22. **Ahead-of-Time (AOT) Compiler:** Compile MVM bytecode into native executables for specific platforms.
+23. **Garbage Collection:** Implement garbage collection algorithms to automate memory management.
+24. **Foreign Function Interface (FFI):** Allow MVM programs to call functions written in other languages (e.g., C/C++).
+25. **Bytecode Verification:** Add bytecode verification to ensure that loaded programs are well-formed and don't violate security policies.
 
-24. **Improved Syntax:** Explore alternative syntaxes for MVM assembly to make it more readable and user-friendly.
-25. **Type Checking:** Implement basic type checking to catch type errors at compile time.
-26. **Scoping and Namespaces:** Add support for scoping and namespaces to better organise code and prevent naming
-	conflicts.
+## VI. Random Ideas
 
-## Performance and Optimization
+26. **Non-Deterministic Execution:** Implement instructions with probabilistic outcomes, creating a non-deterministic execution environment (interesting for simulations or genetic algorithms).
+27. **MVM as a Service:** Create a web service that allows users to upload and run MVM programs remotely.
 
-## Performance and Optimization
 
-Optimizing the MVM involves improvements to both the VM's execution engine and the assembly code itself. Here are some
-key areas of focus:
-
-27. **Bytecode Optimization:**
-	* **Dead Code Elimination:** Remove instructions that have no effect on the program's output.
-	* **Constant Folding:** Evaluate constant expressions at compile time to reduce runtime overhead.  (e.g., replace
-	  `LIT G1 5`, `LIT G2 10`, `ADD G1 G2` with `LIT G3 15`)
-	* **Common Subexpression Elimination:** Avoid redundant calculations by reusing the results of previously computed
-	  expressions.
-	* **Instruction Reordering:** Rearrange instructions to minimize memory access or improve pipeline efficiency (if
-	  applicable to your VM's design).
-	* **Peephole Optimization:**  Apply local optimizations to small sequences of instructions (e.g., replacing
-	  inefficient combinations of instructions with more efficient equivalents).
-
-28. **Register Allocation:**
-	* **Efficient Register Usage:**  Develop algorithms or strategies to minimize register spills (where values have to
-	  be moved to memory because there aren't enough registers). This is more relevant as you introduce more registers.
-	* **Register Coloring (Advanced):** A graph-coloring algorithm can be used to assign variables to registers
-	  optimally.
-
-29. **Stack Management:**
-	* **Stack Frame Optimization:**  Minimize the size of stack frames (used for function calls) to reduce memory usage
-	  and improve stack access times.
-	* **Stack Allocation (Advanced):**  If possible, explore allocating some variables directly on the stack instead of
-	  in memory.
-
-30. **Memory Access Optimization:**
-	* **Caching (If Applicable):**  If your VM's memory model allows it, implement caching to speed up access to
-	  frequently used memory locations.
-	* **Memory Locality:** Encourage better memory locality in generated code (e.g., by keeping related data close
-	  together in memory) to minimize cache misses.
-
-31. **System Call Optimization:**
-	* **Minimize System Calls:**  System calls are often expensive. Reduce the number of system calls by buffering I/O
-	  or performing operations in the VM whenever possible.
-	* **Batching (Advanced):** Combine multiple related system calls into a single call to reduce overhead (if the host
-	  operating system supports it).
-
-32. **Profiling and Benchmarking:**
-	* **Performance Profiling:**  Develop tools to profile the execution of MVM programs to identify performance
-	  bottlenecks.
-	* **Benchmarks:** Create a suite of benchmark programs to measure the performance impact of VM optimizations and
-	  track improvements over time.
-
-34. **Ahead-of-Time (AOT) Compilation:**
-	* **Native Code Generation:** Explore AOT compilation to translate MVM bytecode directly into native machine code
-	  for the target platform, bypassing the bytecode execution engine entirely for potentially significant performance
-	  gains.
-
-## Other
-
-35. **Bytecode Verification:** Add bytecode verification to ensure that loaded programs are well-formed and safe to
-	execute. (Important for security)
-36. **Cross-Compilation:** Explore the possibility of cross-compiling MVM bytecode to other platforms.
-37. **Standard Test Suite:** Develop a standardized test suite for the VM and its standard library to ensure correctness
-	and prevent regressions as the VM evolves.
-
-This list is not exhaustive but provides a comprehensive set of goals for the future of MVM. The focus should remain on
-educational value and simplicity, even as more advanced features are added.
+This document details planned enhancements for the MVM. This is a high-level view, and the prioritization and specifics are subject to change.
 
