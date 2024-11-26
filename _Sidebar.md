@@ -47,7 +47,7 @@
 * [Scheduler](Scheduler)
     - [Scheduling Algorithms](Scheduler#scheduler-algorithm)
 * [Process Management](Process-Management)
-    - [Process Control Block (KProcess)](Process-Management#Process-Control-Block)
+    - [Process Control Block (KProcess)](Process-Management#Process-Control-Block-kprocess)
 * [Virtual Devices](Virtual-Devices)
     - [Virtual File System (VFS)](Virtual-Devices#virtual-file-system)
     - [Other Virtual Devices](Virtual-Devices#other-virtual-devices)
