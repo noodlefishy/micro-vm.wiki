@@ -39,6 +39,7 @@
 * [File System Calls](System-Calls#file-system-calls)
 * [Process Management Calls](System-Calls#process-management-calls)
 * [IPC Calls](System-Calls#ipc-calls)
+* [Host OS Calls](System-Call#host-os-calls)
 * [Other System Calls](System-Calls#other-system-calls)
 
 **Kernel + OS**
@@ -46,7 +47,7 @@
 * [Scheduler](Scheduler)
     - [Scheduling Algorithms](Scheduler#scheduling-algorithms)
 * [Process Management](Process-Management)
-    - [Process Control Block (PCB)](/Process-Control-Block)
+    - [Process Control Block (KProcess)](/Process-Control-Block)
 * [Memory Management](Memory-Management)
     - [Heap Management](Memory-Management#heap-management)
 * [Virtual Devices](Virtual-Devices)
@@ -60,7 +61,6 @@
 * [Error Register Table](Informational-Registers) 
 
 **Advanced Topics**
-* [Bytecode Format](Byte-Code-Reference)
 * [Future Enhancements](Future-Plans)
 
 **Appendix**
