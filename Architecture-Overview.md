@@ -1,61 +1,72 @@
-# Architecture Overview
+# MVM Kernel Overview
 
-The MVM (Micro Virtual Machine) is a stack-based virtual machine designed for simplicity and educational purposes. This
-page provides a high-level overview of the VM's architecture, including its key components and how they interact.
+The MVM (Micro Virtual Machine) kernel is a time-sharing kernel designed for educational purposes.
+It manages multiple processes concurrently within the VM's emulated environment.
+The kernel is implemented in Kotlin and runs separately from the VM's user-space processes;
+user programs interact with the kernel via system calls.
+The kernel itself does not reside in the VM's emulated memory.
 
-## Key Components
+## Key Kernel Components
 
-* **Memory:** A fixed-size linear array of memory locations. Each location stores a 64-bit integer. Memory is addressed
-  using direct addressing (the address is specified directly in the instruction). Strings are stored as null-terminated
-  character arrays. Arrays have a hybrid representation with size metadata followed by elements.
+The MVM kernel comprises the following key components:
 
-* **Registers:** MVM uses several types of registers:
-	* General Purpose (G0-G9)
-	* System (S0-S3)
-	* Return Value (R0-R9)
-	* Function Arguments (F0-F9)
-	* Internal Function (IF0-IF9)
-	  All registers are 64 bits wide.
+### Scheduler
 
-* **Stack:** A LIFO (Last-In, First-Out) stack used for temporary storage, passing function arguments, and storing
-  function return values. The `PUSH`, `POP`, and `PEEK` instructions operate on the stack.
+The scheduler manages the execution of processes,
+allocating a single instruction cycle to each process before switching.
+The MVM kernel uses a round-robin scheduler.
+The scheduler maintains a ready queue of processes waiting for execution.
+The scheduler is invoked after each instruction completes execution.
 
-* **Program Counter (PC):** A special register that holds the memory address (or in the interpreted version the line
-  number in the code) of the currently executing instruction. The PC is incremented after each instruction (unless a
-  jump or function call modifies it).
+### Process Manager
 
-* **Instruction Set:** A set of instructions that the VM can execute. These instructions perform operations on
-  registers, memory, and the stack. See the [Instruction Set](Instruction-Set) documentation for details.
+This component is responsible for creating, managing, and terminating processes. Key data structures include:
 
-* **Standard Library:** A collection of pre-defined functions implemented either in MVM assembly or Kotlin (using the
-  `Klib` mechanism) to provide common functionalities like string manipulation, input/output, and basic math operations.
-  See the [Standard Library](Standard-Library) documentation.
+- **Process Control Block (PCB):** Represented by the `KProcess`(Kernel Active Process) class, this data structure
+  stores information about each process (PID, registers, memory, state, etc.).
+- **System Calls:** The kernel provides system calls for process creation (`fork`, `spawn`), termination (`exit`), and
+  other process-related operations.
 
-* **System Calls:** A mechanism for interacting with the host operating system (or environment). System calls are
-  invoked using the `SYSCALL` instruction. See the [System Calls](System-Calls) documentation.
+### Snap Shot Manager
 
-* **Execution Engine:** The part of the VM that fetches, decodes, and executes instructions. It manages the PC,
-  registers, memory, and the stack.
+The snapshot manager keeps track of the state of each process at any given time during execution.
+When the kernel switches between processes, it snapshots the state the active process and saved it in memory.
+This includes
 
-## Execution Cycle
+* Registers
+* Memory
+* Pc
 
-The MVM execution engine follows a fetch-decode-execute cycle:
+### Virtual File System (VFS)
 
-1. **Fetch:** The instruction at the memory address pointed to by the PC is retrieved from memory.
-2. **Decode:** The instruction is decoded to determine its type and operands.
-3. **Execute:** The appropriate operation is performed based on the instruction and its operands. This may involve
-   reading or writing registers, accessing memory, manipulating the stack, or invoking a system call.
-4. **Increment PC:** The program counter is incremented to point to the next instruction in memory (unless the executed
-   instruction was a jump or function call).
+The VFS driver manages file system operations within the VM
+and is responsible for implementing a set of system calls for file operations.
+The VFS is persistent, saving and loading data from the `vfs.fs` file.
 
-## Subroutine (Function) Calls
+### Virtual Devices
 
-The `CALL` instruction is used to invoke subroutines (functions). Arguments are passed in the F registers, and the
-return value (if any) is pushed onto the stack. The `RET` instruction returns control to the caller.
+The kernel includes drivers for virtual devices:
 
-## Error Handling
+- **Console I/O:** Provides system calls for console input (`readIo`) and output (`writeIo`).
+- **Timer:** The timer is not emulated as a virtual device.
+  Instead, the scheduler is driven by a counter that
+  increments after each instruction cycle.
+  This is private to the VM itself
 
-Errors during program execution (e.g. invalid register access, memory violations, division by zero, system call errors)
-cause exceptions, which immediately terminate the program. Specific error codes are used to indicate the type of error.
-See the [Error Codes](Error-Codes) documentation.
+### Inter-Process Communication (IPC)
 
+The kernel manages IPC between processes using message passing mailboxes.
+
+### System Call Handler
+
+This component intercepts system calls from user-space programs, dispatching them to the appropriate kernel functions.
+
+## Execution Model
+
+The MVM uses a round-robin scheduling model.
+Each process receives a single instruction before the scheduler switches to another process.
+Processes do not block on system calls; they execute one instruction at a time.
+This design prioritises reliability and simplicity when handling many concurrent processes.
+
+This document gives a high-level overview of the MVM kernel.
+For details on specific components and their functions, consult other sections of this wiki.
